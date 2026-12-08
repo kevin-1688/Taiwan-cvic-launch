@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="全台 22 縣市首長政見與政策監督。查閱原始來源、政策里程碑與每日查證紀錄。">
+  <title>政見觀測站｜全台縣市首長政策監督</title>
+  <style>:root {
+  --page: #f3f6f2;
+  --paper: #fff;
+  --ink: #172922;
+  --muted: #52645b;
+  --line: #dce5dc;
+  --primary: #214b38;
+  --primary-hover: #173c2d;
+  --accent: #d7f38d;
+  --radius: 1rem;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); -webkit-font-smoothing: antialiased; }
+body:has(dialog[open]) { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+button, select { cursor: pointer; }
+button { color: inherit; }
+svg { display: block; width: 1.12rem; height: 1.12rem; flex: none; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid #39764d;
+  outline-offset: 3px;
+}
+[hidden] { display: none !important; }
+[data-icon] { display: inline-grid; place-items: center; flex: none; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; top: .8rem; left: .8rem; z-index: 20; padding: .7rem 1rem;
+  transform: translateY(-200%); border-radius: .6rem; background: white;
+}
+.skip-link:focus { transform: none; }
+.frame { width: min(100% - 4.5rem, 76rem); margin-inline: auto; }
+.site-header {
+  position: sticky; z-index: 5; top: 0; background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 4.4rem; gap: 1rem; }
+.wordmark { display: inline-flex; align-items: center; gap: .7rem; width: fit-content; font-weight: 820; letter-spacing: .035em; line-height: 1.12; }
+.wordmark small { display: block; margin-top: .3rem; color: var(--muted); letter-spacing: .14em; font-size: .67rem; font-weight: 700; }
+.brand-mark { width: 2.4rem; height: 2.4rem; border-radius: .69rem; background: #224d3a; color: var(--accent); }
+.brand-mark svg { width: 1.42rem; height: 1.42rem; }
+.main-nav { display: flex; align-items: center; align-self: stretch; gap: 1.9rem; }
+.main-nav a { display: grid; place-items: center; position: relative; color: var(--muted); white-space: nowrap; font-size: .91rem; font-weight: 650; }
+.main-nav a:hover, .main-nav a[aria-current] { color: var(--primary); }
+.main-nav a[aria-current]::after { content: ""; position: absolute; bottom: 0; width: 100%; height: 2px; background: #56845a; border-radius: 2px 2px 0 0; }
+.button {
+  display: inline-flex; justify-content: center; align-items: center; gap: .48rem;
+  padding: .68rem .91rem; min-height: 2.62rem; border: 1px solid transparent;
+  border-radius: .58rem; line-height: 1.15; font-size: .89rem; font-weight: 730; white-space: nowrap;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.button-primary { background: var(--primary); color: white; }
+.button-primary:hover { background: var(--primary-hover); }
+.button-outline { background: white; color: var(--primary); border-color: var(--line); }
+.button-outline:hover { border-color: #83a78b; background: #f6faf5; }
+.button:disabled { cursor: default; opacity: .48; }
+.button-quiet { background: transparent; color: var(--primary); }
+.button-quiet:hover { background: #eaf2e9; }
+.button-lime { background: var(--accent); color: #193020; padding-inline: 1rem; }
+.button-lime:hover { background: #e7f8b2; }
+.header-add { justify-self: end; }
+.main-frame { padding-block: 1.9rem 3rem; }
+
+.hero {
+  position: relative; display: flex; align-items: center; min-height: 20.7rem;
+  overflow: hidden; isolation: isolate; border-radius: 1.35rem;
+  background: radial-gradient(ellipse at 82% 58%, #305743 0%, #1b3a2d 46%, #152b23 75%);
+  color: #fff;
+}
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; border: 1px solid #ffffff20; border-radius: inherit; pointer-events: none; }
+.hero-art { position: absolute; z-index: -1; inset: 0 0 0 35%; overflow: hidden; }
+.hero-art canvas { display: block; width: 100%; height: 100%; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #173127 0%, transparent 38%); }
+.hero-content { position: relative; padding: 2rem 3rem; }
+.region-label {
+  display: inline-flex; align-items: center; gap: .38rem; padding: .42rem .65rem;
+  border-radius: 2rem; border: 1px solid #c8e5c540; background: #ffffff0b;
+  color: #d8ead9; font-size: .85rem; font-weight: 650;
+}
+.region-label svg { width: .94rem; height: .94rem; }
+.hero h1 { margin: .72rem 0 .62rem; font-size: clamp(2.9rem, 4.38vw, 4rem); font-weight: 850; line-height: 1.14; letter-spacing: -.045em; }
+.hero h1 em { color: var(--accent); font-style: normal; }
+.hero p { max-width: 32rem; margin: 0 0 1.18rem; color: #dceade; font-size: 1rem; line-height: 1.65; }
+.hero-caption {
+  position: absolute; right: 1.5rem; bottom: 1.35rem; display: flex; align-items: flex-start; gap: .62rem;
+  padding: .72rem .85rem; border: 1px solid #abc9aa3c; border-radius: .65rem;
+  background: #1b3428ed; color: #eaf6e9; font-size: .78rem; font-weight: 750; letter-spacing: .055em;
+}
+.hero-caption small { display: block; margin-top: .22rem; color: #ccddca; font-weight: 500; letter-spacing: .04em; }
+.signal { margin-top: .22rem; width: .48rem; height: .48rem; background: var(--accent); border-radius: 100%; box-shadow: 0 0 0 .22rem #d7f38d26; }
+
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-block: 1.15rem 2.1rem; }
+.metric {
+  width: 100%; text-align: left; display: flex; align-items: center; gap: .84rem;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: white; padding: .92rem .99rem; min-height: 5.7rem;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.metric:hover, .metric[aria-pressed="true"] { border-color: #82a38a; box-shadow: 0 1px 3px #1736260e; }
+.metric-icon, .category-icon, .method-icon, .empty-icon {
+  display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: .72rem;
+  color: #35614a; background: #e7f2e8;
+}
+.metric-icon svg { width: 1.3rem; height: 1.3rem; }
+.metric-icon.ongoing { background: #fff2dd; color: #97601e; }
+.metric-icon.done { background: #e9f4dd; color: #47642d; }
+.metric-icon.pending { background: #eceff4; color: #566379; }
+.metric-content { display: grid; gap: .22rem; }
+.metric-label { color: var(--muted); font-size: .88rem; font-weight: 650; }
+.metric-value { font-size: 1.95rem; font-weight: 780; font-variant-numeric: tabular-nums; line-height: 1; }
+
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15.7rem, 18.1rem); gap: 1.35rem; align-items: start; }
+.records-section, .method-section { scroll-margin-top: 5.6rem; }
+.section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: .8rem; margin-bottom: .95rem; }
+.section-head h2, .method-intro h2 { margin: 0 0 .28rem; font-size: 1.65rem; font-weight: 820; letter-spacing: -.035em; }
+.section-head p { margin: 0; color: var(--muted); font-size: .83rem; font-variant-numeric: tabular-nums; }
+.export-button { min-height: 2.3rem; padding: .46rem .65rem; }
+.export-button svg { width: .99rem; height: .99rem; }
+.filter-panel {
+  display: grid; gap: .82rem; padding: .86rem; border: 1px solid var(--line);
+  border-radius: .88rem; background: var(--paper);
+}
+.type-filters { display: flex; gap: .28rem; width: max-content; max-width: 100%; padding: .19rem; border-radius: .64rem; background: #edf2ed; }
+.type-filters button {
+  border: 1px solid transparent; background: transparent; padding: .44rem .72rem;
+  color: var(--muted); border-radius: .46rem; font-size: .88rem; font-weight: 660; white-space: nowrap;
+}
+.type-filters button:hover { color: var(--primary); }
+.type-filters button[aria-pressed="true"] { background: white; border-color: #dce6db; color: var(--primary); box-shadow: 0 1px 2px #1337220c; }
+.filters { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(7.2rem, auto) minmax(7.2rem, auto); gap: .5rem; }
+.search-field, .select-field { display: flex; position: relative; align-items: center; min-width: 0; }
+.search-field > [data-icon] { position: absolute; left: .72rem; color: #63796d; pointer-events: none; }
+.search-field input, .select-field select {
+  width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: .5rem;
+  padding: .63rem .68rem; color: var(--ink); background: #fbfcfa; min-height: 2.55rem; font-size: .9rem;
+}
+.search-field input { padding-left: 2.25rem; }
+.search-field input::placeholder { color: #626e65; }
+.select-field select { appearance: none; padding-right: 1.95rem; }
+.select-field > [data-icon] { position: absolute; right: .55rem; color: var(--muted); pointer-events: none; }
+.select-field svg, .sort-field svg { width: 1rem; height: 1rem; }
+.results-bar { display: flex; align-items: center; justify-content: space-between; margin: .9rem 0 .56rem; gap: .55rem; }
+.results-bar p { margin: 0; color: var(--muted); font-size: .86rem; }
+.sort-field { display: inline-flex; align-items: center; gap: .32rem; color: var(--muted); }
+.sort-field select { border: 0; border-radius: .4rem; color: var(--muted); background: transparent; padding: .15rem; font-size: .85rem; }
+.record-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.record-grid article { min-width: 0; }
+.record-card {
+  display: flex; flex-direction: column; height: 100%; min-height: 12.4rem; padding: 1rem;
+  border: 1px solid var(--line); border-radius: var(--radius); background: white;
+  transition: border-color .17s ease, box-shadow .17s ease, transform .17s ease; overflow-wrap: anywhere;
+}
+.record-card:hover { transform: translateY(-2px); border-color: #91b79a; box-shadow: 0 .3rem 1.2rem #294d3110; }
+.card-top, .card-category, .card-footer, .card-footer span { display: flex; align-items: center; }
+.card-top, .card-footer { justify-content: space-between; gap: .45rem; }
+.card-category { gap: .47rem; color: var(--muted); font-size: .86rem; font-weight: 650; }
+.category-icon { width: 2rem; height: 2rem; border-radius: .57rem; }
+.category-icon svg { width: 1.07rem; height: 1.07rem; }
+.category-icon.housing { background: #f6ece4; color: #865936; }
+.category-icon.care { background: #f1edf8; color: #6a538c; }
+.category-icon.environment { background: #e8f3f4; color: #346875; }
+.category-icon.sport { background: #eff4dc; color: #58702d; }
+.category-icon.space { background: #e8f0e1; color: #47623c; }
+.status {
+  display: inline-flex; align-items: center; align-self: flex-start; gap: .38rem;
+  flex: none; width: fit-content; padding: .27rem .52rem; border-radius: 1rem;
+  font-size: .85rem; line-height: 1.25; font-weight: 740; white-space: nowrap;
+}
+.status::before { content: ""; width: .36rem; height: .36rem; border-radius: 50%; background: currentColor; }
+.status.planning { background: #e8f0fc; color: #315684; }
+.status.ongoing { background: #fff1da; color: #815414; }
+.status.done { background: #e5f2e1; color: #346340; }
+.status.pending { background: #eef1f5; color: #52627a; }
+.status.delayed { background: #fbeae6; color: #963f32; }
+.card-meta { margin: .68rem 0 .14rem; color: #596b61; font-size: .8rem; }
+.record-card h3 { margin: 0; font-size: 1.18rem; line-height: 1.43; letter-spacing: -.025em; font-weight: 790; }
+.card-summary {
+  margin: .42rem 0 .72rem; line-height: 1.59; color: #465b50; font-size: .94rem;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.card-footer { margin-top: auto; border-top: 1px solid #e9eee8; padding-top: .67rem; color: var(--muted); font-size: .81rem; }
+.card-footer span { gap: .35rem; }
+.card-footer svg { width: .94rem; height: .94rem; }
+.card-footer .card-link { color: #315e45; font-weight: 730; white-space: nowrap; }
+.empty-state { padding: 2.1rem 1rem; text-align: center; background: white; border: 1px dashed #becdbf; border-radius: var(--radius); }
+.empty-icon { margin: auto; }
+.empty-state h3 { margin: .8rem 0 .25rem; }
+.empty-state p { margin: 0 0 1rem; color: var(--muted); }
+
+.dashboard-aside { display: grid; gap: .85rem; }
+.side-card { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+.side-title { display: flex; align-items: center; gap: .49rem; color: var(--primary); }
+.side-title h2 { color: var(--ink); margin: 0; font-size: 1.04rem; font-weight: 800; }
+.recent-list { list-style: none; padding: 0; margin: .67rem 0 0; }
+.recent-list li + li { border-top: 1px solid #e8eee7; }
+.recent-list a { display: block; padding: .7rem 0; border-radius: .29rem; overflow-wrap: anywhere; }
+.recent-list a:hover strong { text-decoration: underline; text-underline-offset: .2em; color: var(--primary); }
+.recent-list li:last-child a { padding-bottom: .05rem; }
+.recent-list time { display: block; margin-bottom: .23rem; color: var(--muted); font-size: .81rem; font-variant-numeric: tabular-nums; }
+.recent-list strong { display: block; font-size: .92rem; font-weight: 760; line-height: 1.5; }
+.recent-list small { display: block; margin-top: .14rem; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.data-card { background: #edf4eb; }
+.data-card p { margin: .63rem 0 .73rem; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+.data-actions { display: flex; flex-wrap: wrap; gap: .31rem; }
+.data-actions .button { min-height: 2.25rem; padding: .42rem .54rem; }
+
+.method-section {
+  margin-top: 2rem; display: grid; grid-template-columns: minmax(11rem, .9fr) 2.1fr;
+  align-items: start; gap: 1.5rem; padding: 1.45rem;
+  background: #e6f0e2; border: 1px solid #d6e5d3; border-radius: 1.1rem;
+}
+.method-icon { background: #d4e9d4; margin-bottom: .6rem; }
+.method-intro p, .method-items p { margin: 0; color: #425d4c; line-height: 1.62; font-size: .93rem; }
+.method-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .78rem; }
+.method-items > div { padding: .93rem; border-radius: .65rem; background: #fbfdf9; }
+.method-items h3 { margin: 0 0 .32rem; font-size: 1rem; font-weight: 780; }
+.site-footer { border-top: 1px solid var(--line); background: var(--paper); }
+.footer-inner { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; min-height: 4rem; padding-block: .8rem; font-size: .83rem; color: var(--muted); }
+.footer-inner span:first-child { color: var(--primary); font-weight: 800; }
+.footer-inner a { margin-left: auto; color: var(--primary); font-weight: 700; }
+.footer-inner a:hover { text-decoration: underline; }
+
+.dialog-shell {
+  padding: 0; margin: auto; width: min(100% - 2rem, 46rem); max-height: min(90dvh, 53rem);
+  border: 1px solid var(--line); border-radius: 1rem; background: white; color: var(--ink);
+  box-shadow: 0 1rem 4rem #0a211b55; overflow: auto;
+}
+.dialog-shell::backdrop { background: #12281fc0; }
+.form-shell::backdrop { background: #12281f85; }
+.dialog-header, .dialog-footer {
+  display: flex; justify-content: space-between; align-items: center; gap: .55rem;
+  position: sticky; z-index: 1; padding: .8rem 1.25rem; background: white;
+}
+.dialog-header { top: 0; border-bottom: 1px solid var(--line); }
+.dialog-footer { bottom: 0; justify-content: flex-end; border-top: 1px solid var(--line); }
+.dialog-label { display: inline-flex; gap: .48rem; align-items: center; color: var(--primary); font-weight: 760; }
+.dialog-header h2 { font-size: 1.17rem; margin: 0; }
+.icon-button {
+  display: grid; place-items: center; width: 2.35rem; height: 2.35rem;
+  border-radius: .55rem; border: 1px solid var(--line); background: white; color: var(--primary);
+}
+.icon-button:hover { background: #edf4ea; }
+.dialog-body { padding: 1.2rem 1.25rem; overflow-wrap: anywhere; }
+.detail-badges { display: flex; align-items: center; flex-wrap: wrap; gap: .49rem; }
+.detail-badges .card-meta { margin: 0; font-size: .86rem; }
+.detail-title { margin: .45rem 0 .75rem; font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.31; letter-spacing: -.025em; }
+.detail-facts { display: flex; flex-wrap: wrap; gap: .6rem 1.45rem; border-radius: .72rem; padding: .85rem; background: #f0f5ef; }
+.detail-facts div { min-width: 7.3rem; }
+.detail-facts dt { color: var(--muted); font-size: .82rem; margin-bottom: .2rem; }
+.detail-facts dd { margin: 0; font-weight: 680; font-size: .95rem; }
+.detail-section { margin-top: 1.05rem; }
+.detail-section h3 { margin: 0 0 .36rem; font-size: 1.08rem; }
+.detail-section p { margin: 0; color: var(--muted); line-height: 1.68; white-space: pre-line; }
+.follow-up { background: #f2f6ef; border-left: 3px solid #a5bc95; padding: .72rem .85rem; border-radius: .3rem .6rem .6rem .3rem; }
+.timeline { position: relative; list-style: none; padding: 0; margin: .5rem 0 0; }
+.timeline li { position: relative; margin-left: .3rem; padding: .12rem 0 .95rem 1rem; border-left: 1px solid #afc9b2; }
+.timeline li::before {
+  content: ""; position: absolute; top: .37rem; left: -.26rem; width: .47rem; height: .47rem;
+  background: #467655; border-radius: 50%; box-shadow: 0 0 0 .18rem white;
+}
+.timeline li:last-child { padding-bottom: 0; }
+.event-top { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.timeline time { color: var(--muted); font-size: .85rem; font-weight: 690; font-variant-numeric: tabular-nums; }
+.timeline h4 { margin: .23rem 0 .16rem; font-size: 1rem; }
+.source-link, .related-link {
+  display: inline-flex; align-items: center; gap: .44rem; max-width: 100%;
+  margin-top: .36rem; border-radius: .36rem; color: #225138; line-height: 1.48;
+  font-size: .89rem; font-weight: 710; text-decoration: underline; text-decoration-color: #9bb8a2; text-underline-offset: .16em;
+}
+.source-link small { color: var(--muted); font-weight: 600; text-decoration: none; }
+.form-fields { margin: 0; padding: 0; min-width: 0; border: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .73rem .8rem; }
+.form-fields + .form-fields:not([hidden]) { border-top: 1px solid var(--line); margin-top: .95rem; }
+.form-fields legend { margin-bottom: .45rem; padding-right: .5rem; color: var(--primary); font-weight: 780; }
+.form-fields label { display: flex; flex-direction: column; gap: .27rem; min-width: 0; color: #40574b; font-size: .89rem; font-weight: 710; }
+.form-fields .full { grid-column: 1 / -1; }
+.form-fields input, .form-fields textarea, .form-fields select {
+  width: 100%; min-width: 0; padding: .57rem .62rem; min-height: 2.55rem;
+  border: 1px solid #cedace; border-radius: .43rem; background: #fbfcfa; color: var(--ink); font-size: 1rem; font-weight: 500;
+}
+.form-fields textarea { resize: vertical; }
+.form-error { margin: .7rem 0 0; color: #963f32; font-weight: 650; font-size: .92rem; }
+.toast {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 6; width: fit-content; max-width: min(30rem, 100% - 2rem);
+  background: #214b38; border: 1px solid #48765b; color: white;
+  box-shadow: 0 .4rem 1.15rem #10201933; border-radius: .7rem; padding: .72rem 1rem; line-height: 1.5;
+}
+
+@media (max-width: 61rem) {
+  .frame { width: calc(100% - 2.5rem); }
+  .dashboard { grid-template-columns: minmax(0, 1fr) minmax(13rem, 15.4rem); gap: .9rem; }
+  .card-category { font-size: .79rem; }
+  .hero-content { padding-inline: 2.15rem; }
+  .hero p { max-width: 24rem; }
+  .method-items { grid-template-columns: 1fr; }
+}
+@media (max-width: 48rem) {
+  .header-inner { gap: .5rem; grid-template-columns: 1fr auto; padding-top: .58rem; }
+  .main-nav { grid-column: 1 / -1; grid-row: 2; gap: 1.35rem; min-height: 2.25rem; }
+  .main-nav a { font-size: .86rem; }
+  .header-add { grid-column: 2; grid-row: 1; }
+  .main-frame { padding-top: .95rem; }
+  .hero { min-height: 18.6rem; }
+  .hero-content { padding-block: 1.55rem; }
+  .hero-art { inset-inline-start: 22%; opacity: .64; }
+  .hero-caption { display: none; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-block: .75rem 1.4rem; }
+  .metric { min-height: 4.8rem; padding: .67rem .74rem; }
+  .dashboard { grid-template-columns: 1fr; }
+  .dashboard-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .records-section, .method-section { scroll-margin-top: 6.6rem; }
+}
+@media (max-width: 33rem) {
+  .frame { width: calc(100% - 1.5rem); }
+  .hero { border-radius: 1.05rem; }
+  .hero-content { padding-inline: 1.19rem; }
+  .hero h1 { font-size: clamp(2.55rem, 10.1vw, 3.15rem); }
+  .hero p { max-width: 17rem; font-size: .94rem; }
+  .hero-art { inset-inline-start: 16%; opacity: .45; }
+  .metric { gap: .55rem; }
+  .metric-icon { width: 2.25rem; height: 2.25rem; }
+  .metric-icon svg { width: 1.13rem; height: 1.13rem; }
+  .metric-value { font-size: 1.64rem; }
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search-field { grid-column: 1 / -1; }
+  .search-field input, .select-field select { font-size: 1rem; }
+  .record-grid, .dashboard-aside, .method-section, .form-fields { grid-template-columns: 1fr; }
+  .method-section { gap: .8rem; padding: .95rem; }
+  .section-head h2, .method-intro h2 { font-size: 1.42rem; }
+  .dialog-shell { width: calc(100% - 1rem); max-height: 93dvh; }
+  .dialog-header, .dialog-footer, .dialog-body { padding-inline: .85rem; }
+  .dialog-footer .button { padding-inline: .64rem; }
+  .footer-inner a { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+
+:root {
+  --page: #f3f6f2;
+  --line: #dbe5db;
+  --ink: #172922;
+  --accent: #d9f896;
+}
+.national-hero { min-height: 20rem; background: radial-gradient(ellipse at 74% 50%, #345a43 0%, #204030 38%, #152b23 69%); }
+.national-hero .hero-content { padding-inline: clamp(1.3rem, 4vw, 3.2rem); }
+.national-hero h1 { font-size: clamp(2.75rem, 4.45vw, 3.85rem); font-weight: 860; }
+.national-hero .hero-art { inset-inline-start: 33%; }
+.national-hero .hero-art::after { background: linear-gradient(90deg, #173127 0%, transparent 37%); }
+.national-hero .hero-caption { bottom: 1.34rem; right: 1.45rem; }
+.hero-caption:hover { border-color: #d9f896a0; }
+.metric-readout { cursor: default; }
+.metric-readout:hover { border-color: var(--line); box-shadow: none; }
+
+.city-section { margin-block: .25rem 2.35rem; scroll-margin-top: 5.45rem; }
+.city-head { align-items: flex-end; }
+.region-filters { flex-wrap: wrap; justify-content: flex-end; width: auto; }
+.region-filters button { padding-inline: .6rem; }
+.city-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .65rem; }
+.city-card {
+  display: flex; flex-direction: column; min-width: 0; width: 100%; background: white;
+  border: 1px solid var(--line); border-radius: .84rem; padding: .8rem .9rem .73rem;
+  transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+.city-card:hover, .city-card[aria-current="true"] { border-color: #86aa8c; transform: translateY(-2px); box-shadow: 0 .35rem 1rem #183e2610; }
+.city-area { display: inline-flex; align-items: center; gap: .34rem; color: #4c6356; font-size: .78rem; font-weight: 690; }
+.area-dot { width: .43rem; height: .43rem; flex: none; border-radius: 50%; background: #6c956a; }
+.area-dot.north { background: #67975a; }
+.area-dot.central { background: #d0a657; }
+.area-dot.south { background: #bb826c; }
+.area-dot.east { background: #7799b3; }
+.area-dot.islands { background: #927bb0; }
+.city-card h3 { word-break: keep-all; margin: .26rem 0 .15rem; font-weight: 820; letter-spacing: -.018em; font-size: 1.16rem; }
+.city-card p { margin: 0; font-size: .89rem; color: #485e50; font-weight: 640; }
+.city-card-count { margin-top: .52rem; padding-top: .46rem; border-top: 1px solid #e8eee8; color: #3c6a4e; font-size: .79rem; font-weight: 740; }
+.city-profile {
+  border: 1px solid #d8e7d7; border-radius: .84rem; margin-bottom: .7rem; background: #e8f1e6;
+  padding: .92rem 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem .85rem;
+}
+.city-profile h3 { margin: 0 0 .24rem; font-size: 1.15rem; }
+.city-profile p { margin: 0; color: var(--muted); font-size: .89rem; line-height: 1.5; }
+.city-profile-links { display: flex; flex-wrap: wrap; gap: .2rem .87rem; }
+.city-profile-links .source-link { margin: 0; white-space: nowrap; }
+.national-dashboard { align-items: start; }
+.national-filters { grid-template-columns: minmax(8.7rem, 1.55fr) repeat(4, minmax(6.2rem, 1fr)); }
+.national-filters .search-field input { min-width: 0; }
+.plain-button { border: 0; border-radius: .3rem; background: transparent; color: var(--primary); padding: .2rem .26rem; font-size: .88rem; font-weight: 690; }
+.plain-button:hover { text-decoration: underline; text-underline-offset: .18em; }
+.more-button { display: flex; margin: .85rem auto 0; }
+.status.recorded { background: #e9f1e7; color: #39614b; }
+.card-summary { -webkit-line-clamp: 3; }
+.card-footer .card-link { gap: .22rem; }
+.record-card h3 { font-size: 1.13rem; }
+.daily-description, .daily-card .check-summary { margin: .57rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.57; }
+.daily-card { scroll-margin-top: 5.45rem; }
+.check-entry { padding: .62rem 0; }
+.check-entry:last-child { padding-bottom: 0; }
+.check-entry-head { display: flex; flex-wrap: wrap; gap: .38rem; align-items: center; }
+.check-entry-head time { margin: 0; }
+.check-entry .check-summary { font-size: .82rem; margin-top: .3rem; }
+.check-stage { display: inline-block; border-radius: .65rem; padding: .12rem .45rem; background: #e8f2e6; color: #335c42; font-size: .77rem; font-weight: 740; }
+.check-stage.partial { background: #fff0d6; color: #83551c; }
+.daily-empty { color: var(--muted); line-height: 1.58; font-size: .86rem; }
+.connection-intro { margin: 0 0 1rem; color: var(--muted); line-height: 1.6; }
+#sync-button[aria-busy="true"], #sync-aside[aria-busy="true"] { cursor: progress; }
+.detail-facts { margin-block: .55rem; }
+.detail-facts dd { max-width: 31rem; }
+.detail-caption { color: var(--muted); font-size: .85rem; line-height: 1.55; }
+.detail-title:focus { outline: none; }
+
+@media (max-width: 63rem) {
+  .city-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .national-filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .national-filters .search-field { grid-column: 1 / -1; }
+}
+@media (max-width: 48rem) {
+  .city-section, .daily-card { scroll-margin-top: 6.4rem; }
+  .city-section { margin-block: .35rem 1.55rem; }
+  .city-head { align-items: flex-start; flex-direction: column; }
+  .region-filters { justify-content: flex-start; }
+  .national-hero .hero-art { inset-inline-start: 26%; opacity: .73; }
+  .national-hero { min-height: 18rem; }
+}
+@media (max-width: 35rem) {
+  .city-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+  .city-card { padding: .59rem .52rem .55rem; }
+  .city-card h3 { font-size: 1rem; }
+  .city-card p { font-size: .81rem; }
+  .city-card-count { font-size: .76rem; }
+  .region-filters { gap: .14rem; }
+  .region-filters button { padding-inline: .45rem; font-size: .81rem; }
+  .national-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .national-hero h1 { font-size: clamp(2.3rem, 9.3vw, 3rem); letter-spacing: -.045em; }
+  .national-hero .hero-art { inset-inline-start: 18%; opacity: .53; }
+  .national-hero p { max-width: 16.5rem; }
+}
+@media (max-width: 23rem) {
+  .city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .header-add { padding-inline: .58rem; }
+}
+</style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#cases">跳到政見與政策</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="#top" aria-label="政見觀測站首頁">
+        <span class="brand-mark" data-icon="radar"></span><span>政見觀測站<small>TAIWAN CIVIC WATCH</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主導覽">
+        <a href="#cities" aria-current="location">縣市總覽</a>
+        <a href="#cases">政見與政策</a>
+        <a href="#method">查證方法</a>
+      </nav>
+      <button class="button button-outline header-add" id="sync-button" type="button">
+        <span data-icon="archive"></span><span id="sync-label">資料連線</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="frame main-frame">
+    <section class="hero national-hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"><canvas id="taiwan-art"></canvas></div>
+      <div class="hero-content">
+        <div class="region-label"><span data-icon="pin"></span>全台 22 縣市 · 2026–2030 屆次</div>
+        <h1 id="hero-title">縣市首長政見<br><em>有據可查。</em></h1>
+        <p>從承諾、預算到交付，對照公開文件，追蹤每一項地方政策。</p>
+        <a class="button button-lime" href="#cities"><span data-icon="grid"></span>瀏覽縣市</a>
+      </div>
+      <a class="hero-caption" href="#daily">
+        <span class="signal" aria-hidden="true"></span><span id="hero-scan">每日查證<small>查證與更新紀錄</small></span>
+      </a>
+    </section>
+
+    <section class="metrics" id="metrics" aria-label="追蹤統計">
+      <div class="metric metric-readout"><span class="metric-icon" data-icon="pin"></span><div class="metric-content"><span class="metric-label">監督縣市</span><strong class="metric-value" id="metric-cities">—</strong></div></div>
+      <div class="metric metric-readout"><span class="metric-icon pending" data-icon="file"></span><div class="metric-content"><span class="metric-label">政見承諾</span><strong class="metric-value" id="metric-promises">—</strong></div></div>
+      <div class="metric metric-readout"><span class="metric-icon ongoing" data-icon="activity"></span><div class="metric-content"><span class="metric-label">政策案件</span><strong class="metric-value" id="metric-policies">—</strong></div></div>
+      <div class="metric metric-readout"><span class="metric-icon done" data-icon="file-check"></span><div class="metric-content"><span class="metric-label">查證與來源紀錄</span><strong class="metric-value" id="metric-evidence">—</strong></div></div>
+    </section>
+
+    <section class="city-section" id="cities" aria-labelledby="city-heading">
+      <div class="section-head city-head">
+        <div><h2 id="city-heading">縣市總覽</h2><p id="term-note">2026 年當選人與政見收錄</p></div>
+        <div class="type-filters region-filters" id="region-filters" role="group" aria-label="縣市區域"></div>
+      </div>
+      <div class="city-grid" id="city-grid"></div>
+      <noscript><p>請啟用 JavaScript 以瀏覽縣市、政策與查證紀錄。</p></noscript>
+    </section>
+
+    <div class="dashboard national-dashboard">
+      <section class="records-section" id="cases" aria-labelledby="records-heading">
+        <div class="section-head">
+          <div><h2 id="records-heading">政見與政策</h2><p>比對政見原文、政策時程與查證紀錄</p></div>
+          <button class="button button-outline export-button" id="csv-export" type="button"><span data-icon="download"></span>匯出 CSV</button>
+        </div>
+        <div class="city-profile" id="city-profile" hidden></div>
+        <div class="filter-panel">
+          <div class="type-filters" id="kind-filters" role="group" aria-label="案件類型">
+            <button type="button" data-kind="" aria-pressed="true">全部案件</button>
+            <button type="button" data-kind="promise" aria-pressed="false">政見承諾</button>
+            <button type="button" data-kind="policy" aria-pressed="false">施政紀錄</button>
+          </div>
+          <div class="filters national-filters">
+            <label class="search-field"><span data-icon="search"></span><span class="sr-only">搜尋關鍵字</span>
+              <input id="search" type="search" autocomplete="off" placeholder="搜尋政見、首長或縣市">
+            </label>
+            <label class="select-field"><span class="sr-only">任期</span><select id="term-filter"></select><span data-icon="chevron"></span></label>
+            <label class="select-field"><span class="sr-only">縣市</span><select id="city-filter"></select><span data-icon="chevron"></span></label>
+            <label class="select-field"><span class="sr-only">議題</span><select id="topic-filter"></select><span data-icon="chevron"></span></label>
+            <label class="select-field"><span class="sr-only">狀態</span><select id="stage-filter"></select><span data-icon="chevron"></span></label>
+          </div>
+        </div>
+        <div class="results-bar"><p id="results-count" role="status"></p><button class="plain-button" id="reset-filters" type="button">清除篩選</button></div>
+        <div class="record-grid" id="record-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" data-icon="search"></span><h3>這組條件下還沒有案件</h3><p>可切換任期、縣市或議題查看其他紀錄。</p>
+        </div>
+        <button class="button button-outline more-button" id="show-more" type="button" hidden>顯示更多案件</button>
+      </section>
+
+      <aside class="dashboard-aside" aria-label="查證近況">
+        <section class="side-card daily-card" id="daily" aria-labelledby="daily-title">
+          <div class="side-title"><span data-icon="activity"></span><h2 id="daily-title">每日查證</h2></div>
+          <p class="daily-description" id="daily-description">紀錄查證範圍及新增的原始來源。</p>
+          <ul class="recent-list" id="daily-list"></ul>
+        </section>
+        <section class="side-card" aria-labelledby="recent-title">
+          <div class="side-title"><span data-icon="file-check"></span><h2 id="recent-title">近期證據</h2></div>
+          <ul class="recent-list" id="recent-list"></ul>
+        </section>
+        <section class="side-card data-card" aria-labelledby="data-title">
+          <div class="side-title"><span data-icon="archive"></span><h2 id="data-title">資料狀態</h2></div>
+          <p id="source-mode" role="status"></p>
+          <button class="button button-outline" id="sync-aside" type="button"><span data-icon="activity"></span>重新讀取資料</button>
+        </section>
+      </aside>
+    </div>
+
+    <section class="method-section" id="method" aria-labelledby="method-title">
+      <div class="method-intro">
+        <span class="method-icon" data-icon="file-check"></span>
+        <h2 id="method-title">如何查證</h2>
+        <p>每項狀態依對應任期、政策範圍和文件可支持的程度更新。</p>
+        <a class="source-link" href="https://web.cec.gov.tw/central/article/66572" target="_blank" rel="noopener noreferrer">中選會 2026 年當選人公告</a>
+      </div>
+      <div class="method-items">
+        <div><h3>原始政見</h3><p>以選舉公報為優先。有來源的公辦政見會或公開發表也可建檔，並保留來源類型。</p></div>
+        <div><h3>政策里程碑</h3><p>規劃、編列預算、執行與交付各有依據。完成須有與承諾範圍相符的驗收、啟用或執行結果。</p></div>
+        <div><h3>任期與證據</h3><p>有歷史政策的縣市可切換屆次。新屆次的政見先建檔，等有可歸屬該任期的新證據再更新狀態。</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="frame footer-inner"><span>政見觀測站</span><span>全台縣市首長政見與政策觀測</span><a href="#top">回到總覽</a></div></footer>
+
+  <dialog id="case-dialog" class="dialog-shell" aria-labelledby="detail-title">
+    <div class="dialog-header">
+      <span class="dialog-label"><span data-icon="file"></span>案件詳情</span>
+      <button type="button" class="icon-button" data-close aria-label="關閉案件詳情"><span data-icon="close"></span></button>
+    </div>
+    <div class="dialog-body" id="case-detail"></div>
+  </dialog>
+
+  <dialog id="connection-dialog" class="dialog-shell form-shell" aria-labelledby="connection-title">
+    <form id="connection-form">
+      <div class="dialog-header"><h2 id="connection-title">連線 Supabase</h2><button type="button" class="icon-button" data-close aria-label="關閉連線設定"><span data-icon="close"></span></button></div>
+      <div class="dialog-body">
+        <p class="connection-intro">連線成功後，平台會從專案讀取縣市、案件、查證時間軸與每日更新紀錄。</p>
+        <div class="form-fields">
+          <label class="full">專案網址<input type="url" name="projectUrl" placeholder="https://專案代號.supabase.co" autocomplete="off" required></label>
+          <label class="full">Publishable key<input name="publishableKey" placeholder="sb_publishable_…" autocomplete="off" required></label>
+        </div>
+        <p class="form-error" id="connection-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="button button-outline" data-close>關閉</button>
+        <button type="submit" class="button button-primary" id="connection-submit">測試並連線</button>
+      </div>
+    </form>
+  </dialog>
+  <script>const BUILT_IN_DATA = {"jurisdictions":[{"id":"taipei","name":"臺北市","region":"north","ordinal":1,"government_url":"https://www.taipei.gov.tw/"},{"id":"new-taipei","name":"新北市","region":"north","ordinal":2,"government_url":"https://www.ntpc.gov.tw/"},{"id":"keelung","name":"基隆市","region":"north","ordinal":3,"government_url":"https://www.klcg.gov.tw/"},{"id":"taoyuan","name":"桃園市","region":"north","ordinal":4,"government_url":"https://www.tycg.gov.tw/"},{"id":"hsinchu-city","name":"新竹市","region":"north","ordinal":5,"government_url":"https://www.hccg.gov.tw/"},{"id":"hsinchu-county","name":"新竹縣","region":"north","ordinal":6,"government_url":"https://www.hsinchu.gov.tw/"},{"id":"yilan","name":"宜蘭縣","region":"north","ordinal":7,"government_url":"https://www.e-land.gov.tw/"},{"id":"miaoli","name":"苗栗縣","region":"central","ordinal":8,"government_url":"https://www.miaoli.gov.tw/"},{"id":"taichung","name":"臺中市","region":"central","ordinal":9,"government_url":"https://www.taichung.gov.tw/"},{"id":"changhua","name":"彰化縣","region":"central","ordinal":10,"government_url":"https://www.chcg.gov.tw/"},{"id":"nantou","name":"南投縣","region":"central","ordinal":11,"government_url":"https://www.nantou.gov.tw/"},{"id":"yunlin","name":"雲林縣","region":"central","ordinal":12,"government_url":"https://www.yunlin.gov.tw/"},{"id":"chiayi-city","name":"嘉義市","region":"south","ordinal":13,"government_url":"https://www.chiayi.gov.tw/"},{"id":"chiayi-county","name":"嘉義縣","region":"south","ordinal":14,"government_url":"https://www.cyhg.gov.tw/"},{"id":"tainan","name":"臺南市","region":"south","ordinal":15,"government_url":"https://www.tainan.gov.tw/"},{"id":"kaohsiung","name":"高雄市","region":"south","ordinal":16,"government_url":"https://www.kcg.gov.tw/"},{"id":"pingtung","name":"屏東縣","region":"south","ordinal":17,"government_url":"https://www.pthg.gov.tw/"},{"id":"hualien","name":"花蓮縣","region":"east","ordinal":18,"government_url":"https://www.hl.gov.tw/"},{"id":"taitung","name":"臺東縣","region":"east","ordinal":19,"government_url":"https://www.taitung.gov.tw/"},{"id":"penghu","name":"澎湖縣","region":"islands","ordinal":20,"government_url":"https://www.penghu.gov.tw/"},{"id":"kinmen","name":"金門縣","region":"islands","ordinal":21,"government_url":"https://www.kinmen.gov.tw/"},{"id":"lienchiang","name":"連江縣","region":"islands","ordinal":22,"government_url":"https://www.matsu.gov.tw/"}],"terms":[{"jurisdiction_id":"taipei","election_year":2026,"executive_name":"蔣萬安","office":"市長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=1","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E5%8C%97%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"new-taipei","election_year":2026,"executive_name":"李四川","office":"市長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=1","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%96%B0%E5%8C%97%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"keelung","election_year":2026,"executive_name":"謝國樑","office":"市長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://eebulletin.cec.gov.tw/115/18%E5%9F%BA%E9%9A%86%E5%B8%82/01%E5%B8%82%E9%95%B7/%E5%9F%BA%E9%9A%86%E5%B8%82%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"taoyuan","election_year":2026,"executive_name":"張善政","office":"市長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=1","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%A1%83%E5%9C%92%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"hsinchu-city","election_year":2026,"executive_name":"高虹安","office":"市長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://eebulletin.cec.gov.tw/115/19%E6%96%B0%E7%AB%B9%E5%B8%82/01%E5%B8%82%E9%95%B7/%E6%96%B0%E7%AB%B9%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"hsinchu-county","election_year":2026,"executive_name":"鄭朝方","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://eebulletin.cec.gov.tw/115/07%E6%96%B0%E7%AB%B9%E7%B8%A3/01%E7%B8%A3%E9%95%B7/%E6%96%B0%E7%AB%B9%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"yilan","election_year":2026,"executive_name":"林國漳","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://eebulletin.cec.gov.tw/115/16%E5%AE%9C%E8%98%AD%E7%B8%A3/01%E7%B8%A3%E9%95%B7/%E5%AE%9C%E8%98%AD%E7%B8%A3%E7%B8%A3%E9%95%B7%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1.pdf#page=1"},{"jurisdiction_id":"miaoli","election_year":2026,"executive_name":"鍾東錦","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%8B%97%E6%A0%97%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"taichung","election_year":2026,"executive_name":"何欣純","office":"市長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=1","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E4%B8%AD%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"changhua","election_year":2026,"executive_name":"陳素月","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%BD%B0%E5%8C%96%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"nantou","election_year":2026,"executive_name":"許淑華","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%8D%97%E6%8A%95%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"yunlin","election_year":2026,"executive_name":"劉建國","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%9B%B2%E6%9E%97%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"chiayi-city","election_year":2026,"executive_name":"王美惠","office":"市長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%98%89%E7%BE%A9%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"chiayi-county","election_year":2026,"executive_name":"蔡易餘","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%98%89%E7%BE%A9%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"tainan","election_year":2026,"executive_name":"陳亭妃","office":"市長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=1","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E5%8D%97%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"kaohsiung","election_year":2026,"executive_name":"賴瑞隆","office":"市長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=1","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%AB%98%E9%9B%84%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"pingtung","election_year":2026,"executive_name":"周春米","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%B1%8F%E6%9D%B1%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"hualien","election_year":2026,"executive_name":"游淑貞","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://eebulletin.cec.gov.tw/115/15%E8%8A%B1%E8%93%AE%E7%B8%A3/01%E7%B8%A3%E9%95%B7/%E8%8A%B1%E8%93%AE%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"taitung","election_year":2026,"executive_name":"吳秀華","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E6%9D%B1%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"penghu","election_year":2026,"executive_name":"陳振中","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%BE%8E%E6%B9%96%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"kinmen","election_year":2026,"executive_name":"陳玉珍","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%87%91%E9%96%80%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"lienchiang","election_year":2026,"executive_name":"王忠銘","office":"縣長","term_start":"2026-12-25","term_end":"2030-12-25","result_url":"https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf#page=2","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%80%A3%E6%B1%9F%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1"},{"jurisdiction_id":"new-taipei","election_year":2022,"executive_name":"侯友宜","office":"市長","term_start":"2022-12-25","term_end":"2026-12-25","result_url":"https://web.cec.gov.tw/api/file/a3831f58-b730-4a71-81b4-c8681942bb6e.pdf#page=1","bulletin_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/05%E7%9B%B4%E8%BD%84%E5%B8%82%E8%AD%B0%E5%93%A1/111%E5%B9%B4/02%E6%96%B0%E5%8C%97%E5%B8%82/12-%E6%96%B0%E5%8C%97%E5%B8%82%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1-%E7%AC%AC%E5%8D%81%E4%BA%8C%E3%80%81%E5%8D%81%E4%B8%89%E9%81%B8%E5%8D%80.pdf#page=1"}],"cases":[{"id":"y2026-taipei","jurisdiction_id":"taipei","election_year":2026,"kind":"promise","topic":"housing","title":"提供一萬戶婚育居住資源","summary":"規劃提供一萬戶供婚育家庭使用的居住資源。公報未細分每類資源的戶數。","owner_label":"蔣萬安","scope_label":"臺北市","deadline":null,"evidence_needed":"比對市府公布的婚育居住方案、適用資格與實際可供使用戶數，核對各方案是否有重複計入。"},{"id":"y2026-new-taipei","jurisdiction_id":"new-taipei","election_year":2026,"kind":"promise","topic":"housing","title":"重大開發地區規劃至少 5% 土地供社宅使用","summary":"在淡海新市鎮二、三期、大柑園與麥仔園等重大開發地區，配合捷運與整體開發，規劃至少 5% 土地作為社會住宅用地。","owner_label":"李四川","scope_label":"新北市","deadline":null,"evidence_needed":"查核相關都市計畫或開發計畫的核定版本、計算土地比例的分母，以及實際劃設的社宅面積。"},{"id":"y2026-keelung","jurisdiction_id":"keelung","election_year":2026,"kind":"promise","topic":"transit","title":"老舊公車汰換為電動公車","summary":"在基隆市長選舉公報提出全面以電動公車汰換老舊公車。","owner_label":"謝國樑","scope_label":"基隆市","deadline":null,"evidence_needed":"比對市府公布的待汰換車輛清冊、新車採購驗收及實際上路車輛數。"},{"id":"y2026-taoyuan","jurisdiction_id":"taoyuan","election_year":2026,"kind":"promise","topic":"housing","title":"2030 年達成社會住宅完工一萬戶","summary":"以 2030 年社會住宅累計完工一萬戶為目標。","owner_label":"張善政","scope_label":"桃園市","deadline":"2030 年","evidence_needed":"核對市府公布各社宅案的完工或驗收日期與戶數，按同一統計口徑合計已完工戶數。"},{"id":"y2026-hsinchu-city","jurisdiction_id":"hsinchu-city","election_year":2026,"kind":"promise","topic":"housing","title":"推進 4,000 戶社會住宅","summary":"在選舉公報提出持續推動 4,000 戶社會住宅。公報這一項未列完工期限。","owner_label":"高虹安","scope_label":"新竹市","deadline":null,"evidence_needed":"按基地查核市府與住都機構的規劃、動工、完工與招租數量，分列各階段戶數。"},{"id":"y2026-hsinchu-county","jurisdiction_id":"hsinchu-county","election_year":2026,"kind":"promise","topic":"transit","title":"整合公車、停車場與 YouBike 轉乘","summary":"在 2026 年 11 月 19 日公辦電視政見發表會提出整合公車、停車場與 YouBike 的轉乘系統，並設置智慧候車亭。","owner_label":"鄭朝方","scope_label":"新竹縣","deadline":null,"evidence_needed":"查核縣府公布的轉乘節點、接駁路線與候車亭設置清單，以及啟用公告。"},{"id":"y2026-yilan","jurisdiction_id":"yilan","election_year":2026,"kind":"promise","topic":"transit","title":"TPASS 月票每年最高補助 3,600 元","summary":"提出通勤月票補助方案，在公報列出 TPASS 月票每年最高補助新臺幣 3,600 元。","owner_label":"林國漳","scope_label":"宜蘭縣","deadline":null,"evidence_needed":"查核補助計畫公告、適用票種及資格、核定預算、上路日期與申領統計。"},{"id":"y2026-miaoli","jurisdiction_id":"miaoli","election_year":2026,"kind":"promise","topic":"infrastructure","title":"推動龍鳳漁港漁貨大樓","summary":"在公辦政見會提出新建龍鳳漁港漁貨大樓，配合西濱高架化改善漁港既有設施及使用空間。","owner_label":"鍾東錦","scope_label":"苗栗縣","deadline":null,"evidence_needed":"查核縣府核定計畫、經費與工程招標及驗收資料，確認大樓是否完工並啟用。"},{"id":"y2026-taichung","jurisdiction_id":"taichung","election_year":2026,"kind":"promise","topic":"transit","title":"臺中捷運綠線延伸大坑四年內動工","summary":"在四年內使臺中捷運綠線大坑延伸段進入施工。","owner_label":"何欣純","scope_label":"臺中市","deadline":"四年內（選舉公報用語）","evidence_needed":"追蹤地方與中央的計畫核定、預算、工程招決標與正式開工紀錄，並核對標案確實位於大坑延伸段。"},{"id":"y2026-changhua","jurisdiction_id":"changhua","election_year":2026,"kind":"promise","topic":"transit","title":"推動偏鄉小黃公車","summary":"在公辦政見會提出與計程車業者合作，以公車票價提供偏鄉居民就醫及日常交通服務。","owner_label":"陳素月","scope_label":"彰化縣","deadline":null,"evidence_needed":"追蹤公路主管機關或縣府的路線公告、營運日期、實際票價及偏鄉服務範圍。"},{"id":"y2026-nantou","jurisdiction_id":"nantou","election_year":2026,"kind":"promise","topic":"education","title":"學生午餐補助每餐增加 10 元","summary":"將縣立高中與公立國中小學生的午餐補助，自 115 學年度第 2 學期起每人每餐增加新台幣 10 元。","owner_label":"許淑華","scope_label":"南投縣","deadline":"2027 年 2 月（115 學年度第 2 學期）","evidence_needed":"比對教育處的生效公文、各校適用補助標準及實際撥款，核對補助額與開始時間。"},{"id":"y2026-yunlin","jurisdiction_id":"yunlin","election_year":2026,"kind":"promise","topic":"care","title":"敬老卡點數增至每年 12,000 點","summary":"競選期間提出將敬老卡點數調整為每月 1,000 點，全年合計 12,000 點。","owner_label":"劉建國","scope_label":"雲林縣","deadline":null,"evidence_needed":"核對社會處公告的生效日期、點數發放頻率與適用資格，並比對公開的發放人數及點數總量。"},{"id":"y2026-chiayi-city","jurisdiction_id":"chiayi-city","election_year":2026,"kind":"promise","topic":"culture","title":"設立跨域文化觀光發展推動委員會","summary":"提出成立文化觀光發展推動委員會，協調市府與相關單位串接林業文化、特色街區和周邊觀光資源。","owner_label":"王美惠","scope_label":"嘉義市","deadline":null,"evidence_needed":"查核市府的委員會設置依據、成立公告與可公開的會議或執行紀錄。"},{"id":"y2026-chiayi-county","jurisdiction_id":"chiayi-county","election_year":2026,"kind":"promise","topic":"economy","title":"爭取嘉義科學園區第三期","summary":"提出爭取嘉義科學園區第三期，並將用水、用電等基礎設施納入推動重點。","owner_label":"蔡易餘","scope_label":"嘉義縣","deadline":null,"evidence_needed":"查核縣府向中央提案的紀錄及中央審查進度，分別紀錄正式送案、核定與開工。"},{"id":"y2026-tainan","jurisdiction_id":"tainan","election_year":2026,"kind":"promise","topic":"governance","title":"市府工程招標納入採購廉政平台","summary":"在 2026 年 11 月 17 日公辦政見發表會提出，將市府工程招標納入法務部採購廉政平台，接受中央監督。","owner_label":"陳亭妃","scope_label":"臺南市","deadline":null,"evidence_needed":"確認市府採購指引及法務部平台公開清單，再與市府工程招標資料逐案比對適用範圍。"},{"id":"y2026-kaohsiung","jurisdiction_id":"kaohsiung","election_year":2026,"kind":"promise","topic":"care","title":"將敬老卡額度提高至每年一萬五千點","summary":"在 2026 年 11 月 14 日公辦政見發表會提出，將高雄市敬老卡的年度點數提高至 15,000 點。","owner_label":"賴瑞隆","scope_label":"高雄市","deadline":null,"evidence_needed":"核對市府公告的年度點數、適用對象與開始日期，並確認調整已實際生效。"},{"id":"y2026-pingtung","jurisdiction_id":"pingtung","election_year":2026,"kind":"promise","topic":"infrastructure","title":"推動高鐵特定區與屏東科學園區周邊都市更新","summary":"以高鐵特定區和屏東科學園區作為發展核心，啟動周邊地區的都市更新。","owner_label":"周春米","scope_label":"屏東縣","deadline":null,"evidence_needed":"核對屏東縣政府公布的都市更新範圍、計畫書及核定公告，並追蹤各案公開展覽、審議或施工紀錄。"},{"id":"y2026-hualien","jurisdiction_id":"hualien","election_year":2026,"kind":"promise","topic":"safety","title":"成立縣級防災專業團隊","summary":"提出組建防災專業團隊，讓防災治理涵蓋不同類型的災害。","owner_label":"游淑貞","scope_label":"花蓮縣","deadline":null,"evidence_needed":"查核團隊成立公文、組織分工、年度預算及演練或應變紀錄。"},{"id":"y2026-taitung","jurisdiction_id":"taitung","election_year":2026,"kind":"promise","topic":"care","title":"推動一鄉鎮一公托","summary":"提出在各鄉鎮布建公共托育據點，增加家庭可近的托育服務。","owner_label":"吳秀華","scope_label":"臺東縣","deadline":null,"evidence_needed":"對照各鄉鎮既有及新增據點，查核縣府核准、啟用與實際可收托名額。"},{"id":"y2026-penghu","jurisdiction_id":"penghu","election_year":2026,"kind":"promise","topic":"care","title":"推動醫護每月 5,000 元留任津貼","summary":"對服務滿三年的醫護人員，規劃每人每月發給 5,000 元留任津貼。","owner_label":"陳振中","scope_label":"澎湖縣","deadline":null,"evidence_needed":"核對縣府公布的補助辦法與生效日、預算或決算資料，以及符合服務年限人員的實際核發數。"},{"id":"y2026-kinmen","jurisdiction_id":"kinmen","election_year":2026,"kind":"promise","topic":"care","title":"規劃興建第二座大同之家","summary":"為增加金門的老人安養量能，提出興建第二座大同之家的規劃。","owner_label":"陳玉珍","scope_label":"金門縣","deadline":null,"evidence_needed":"核對縣府公告的設址與興建計畫、工程預算、決標和完工驗收，並確認機構實際啟用及床位數。"},{"id":"y2026-lienchiang","jurisdiction_id":"lienchiang","election_year":2026,"kind":"promise","topic":"transit","title":"規劃建造新新臺馬輪","summary":"提出新船建造規劃，以改善馬祖對外及離島航運。","owner_label":"王忠銘","scope_label":"連江縣","deadline":null,"evidence_needed":"核對連江縣政府或交通主管機關發布的可行性評估、造船需求及核定計畫，後續再追蹤招標、交船和營運公告。"},{"id":"y2022-wanda-phase-one","jurisdiction_id":"new-taipei","election_year":2022,"kind":"policy","topic":"transit","title":"捷運萬大中和線第一期","summary":"新北市府於中和行動治理座談會提出 2027 年完工目標。第一期計畫約 9.5 公里，從臺北市中正紀念堂站往西南延伸，行經永和、中和與土城。","owner_label":"臺北市政府捷運工程局、新北市政府捷運工程局","scope_label":"中和・永和・土城及臺北市","deadline":"2027 年底完工（市府公告目標）","evidence_needed":"追蹤系統驗證、完工與通車許可。各里程碑應分別核對。"},{"id":"y2022-sport-center-two","jurisdiction_id":"new-taipei","election_year":2022,"kind":"policy","topic":"sport","title":"中和第二國民運動中心","summary":"在華洋路與大洋街口增設一座國民運動中心，規劃兒童運動、室內游泳池、羽球場與健身等設施。","owner_label":"新北市政府體育局","scope_label":"中和區・橋和站周邊","deadline":null,"evidence_needed":"追蹤工程期程、驗收文件及正式啟用公告。"},{"id":"y2022-guangfu-line","jurisdiction_id":"new-taipei","election_year":2022,"kind":"policy","topic":"transit","title":"捷運中和光復線可行性研究","summary":"辦理中和光復線新北市段可行性研究，評估藉由秀朗橋站銜接臺北公館的軌道服務。","owner_label":"新北市政府捷運工程局","scope_label":"中和區・新北市段","deadline":null,"evidence_needed":"查閱交通部審查結果、修正報告與後續核定文件。"},{"id":"y2022-zhonghe-sewer-phase-three","jurisdiction_id":"new-taipei","election_year":2022,"kind":"policy","topic":"environment","title":"中和第三期污水下水道工程","summary":"延伸污水下水道及用戶接管範圍。計畫涵蓋中正路、景平路以南與高速公路以北的中和都市計畫區。","owner_label":"新北市政府水利局","scope_label":"中和區・中正路與景平路以南","deadline":null,"evidence_needed":"按各工程標案查閱進度與接管戶數，分辨全中和累計與第三期新增數量。"},{"id":"y2022-anbang-childcare","jurisdiction_id":"new-taipei","election_year":2022,"kind":"policy","topic":"care","title":"中和安邦公共托育中心","summary":"將公共托育服務設於中和安邦青年社會住宅的公益空間，增加在地托育服務據點。","owner_label":"新北市政府社會局","scope_label":"中和區・安邦社宅","deadline":null,"evidence_needed":null},{"id":"y2022-anbang-housing","jurisdiction_id":"new-taipei","election_year":2022,"kind":"policy","topic":"housing","title":"中和安邦青年社會住宅","summary":"以國有土地撥用方式興建青年社會住宅，市府資料列載提供 632 戶。開發案內亦設置公共托育等公益空間。","owner_label":"新北市政府城鄉發展局","scope_label":"中和區・安邦段","deadline":null,"evidence_needed":null},{"id":"y2022-childcare-120","jurisdiction_id":"new-taipei","election_year":2022,"kind":"promise","topic":"care","title":"新北市公托於 2022 年達 120 家","summary":"2022 年新北市長選舉公報列出該年全市公共托育中心達 120 家的目標。家數與達標日期分別追蹤。","owner_label":"侯友宜（選舉公報）／新北市政府社會局","scope_label":"新北市全市・含中和據點","deadline":"2022 年底達 120 家","evidence_needed":"查核第 120 家於 2022 年底前的實際營運或主管機關核准資料，以確認是否如期達標。"},{"id":"y2022-yuanshan-slope","jurisdiction_id":"new-taipei","election_year":2022,"kind":"policy","topic":"space","title":"員山公園滑草坡及地坪修繕","summary":"修繕磨損的人工草皮及特色遊具區受損地坪，改善遊憩設施。","owner_label":"新北市中和區公所","scope_label":"中和區・員山公園","deadline":null,"evidence_needed":"補查區公所的復開公告、驗收資料或現場紀錄，確認本次修繕是否交付。"},{"id":"y2022-sport-center-reopen","jurisdiction_id":"new-taipei","election_year":2022,"kind":"policy","topic":"sport","title":"中和國民運動中心整修與復營運","summary":"既有中和國民運動中心重新招商並閉館整修。以整修後重新對外營運作為本案的交付節點。","owner_label":"新北市政府體育局","scope_label":"中和區・錦和路","deadline":null,"evidence_needed":null}],"events":[{"id":"y2026-taipei-promise","case_id":"y2026-taipei","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"規劃提供一萬戶供婚育家庭使用的居住資源。公報未細分每類資源的戶數。","source_kind":"bulletin","source_title":"115 年臺北市長選舉公報","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E5%8C%97%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-new-taipei-promise","case_id":"y2026-new-taipei","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"在淡海新市鎮二、三期、大柑園與麥仔園等重大開發地區，配合捷運與整體開發，規劃至少 5% 土地作為社會住宅用地。","source_kind":"media","source_title":"中央社｜2026 年 9 月 11 日李四川公布居住政見","source_url":"https://www.cna.com.tw/news/aloc/202609110114.aspx","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-keelung-promise","case_id":"y2026-keelung","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"在基隆市長選舉公報提出全面以電動公車汰換老舊公車。","source_kind":"bulletin","source_title":"基隆市第20屆市長選舉公報，謝國樑政見","source_url":"https://eebulletin.cec.gov.tw/115/18%E5%9F%BA%E9%9A%86%E5%B8%82/01%E5%B8%82%E9%95%B7/%E5%9F%BA%E9%9A%86%E5%B8%82%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-taoyuan-promise","case_id":"y2026-taoyuan","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"以 2030 年社會住宅累計完工一萬戶為目標。","source_kind":"bulletin","source_title":"115 年桃園市長選舉公報","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%A1%83%E5%9C%92%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-hsinchu-city-promise","case_id":"y2026-hsinchu-city","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"在選舉公報提出持續推動 4,000 戶社會住宅。公報這一項未列完工期限。","source_kind":"bulletin","source_title":"新竹市第12屆市長選舉公報，高虹安政見","source_url":"https://eebulletin.cec.gov.tw/115/19%E6%96%B0%E7%AB%B9%E5%B8%82/01%E5%B8%82%E9%95%B7/%E6%96%B0%E7%AB%B9%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-hsinchu-county-promise","case_id":"y2026-hsinchu-county","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"在 2026 年 11 月 19 日公辦電視政見發表會提出整合公車、停車場與 YouBike 的轉乘系統，並設置智慧候車亭。","source_kind":"media","source_title":"中央社，2026 年 11 月 19 日新竹縣長公辦政見會報導","source_url":"https://www.cna.com.tw/news/aloc/202611190137.aspx","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-yilan-promise","case_id":"y2026-yilan","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"提出通勤月票補助方案，在公報列出 TPASS 月票每年最高補助新臺幣 3,600 元。","source_kind":"bulletin","source_title":"宜蘭縣第20屆縣長選舉公報，林國漳政見","source_url":"https://eebulletin.cec.gov.tw/115/16%E5%AE%9C%E8%98%AD%E7%B8%A3/01%E7%B8%A3%E9%95%B7/%E5%AE%9C%E8%98%AD%E7%B8%A3%E7%B8%A3%E9%95%B7%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-miaoli-promise","case_id":"y2026-miaoli","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"在公辦政見會提出新建龍鳳漁港漁貨大樓，配合西濱高架化改善漁港既有設施及使用空間。","source_kind":"media","source_title":"中央社｜2026 年 11 月 24 日苗栗縣長公辦政見會報導","source_url":"https://www.cna.com.tw/news/aloc/202611240272.aspx","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-taichung-promise","case_id":"y2026-taichung","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"在四年內使臺中捷運綠線大坑延伸段進入施工。","source_kind":"bulletin","source_title":"115 年臺中市長選舉公報","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E4%B8%AD%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-changhua-promise","case_id":"y2026-changhua","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"在公辦政見會提出與計程車業者合作，以公車票價提供偏鄉居民就醫及日常交通服務。","source_kind":"media","source_title":"中央社｜2026 年 11 月 18 日彰化縣長公辦政見會報導","source_url":"https://www.cna.com.tw/news/aloc/202611180103.aspx","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-nantou-promise","case_id":"y2026-nantou","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"將縣立高中與公立國中小學生的午餐補助，自 115 學年度第 2 學期起每人每餐增加新台幣 10 元。","source_kind":"bulletin","source_title":"115 年南投縣長選舉公報・許淑華欄","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%8D%97%E6%8A%95%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-nantou-county-announcement","case_id":"y2026-nantou","event_on":"2026-08-31","date_precision":"day","stage":"recorded","headline":"縣府公布預計施行日","note":"南投縣政府於新任期開始前宣布預定自 2027 年 2 月調整補助。仍待新任期的生效文件與撥款紀錄。","source_kind":"official","source_title":"南投縣政府｜宣布調高校園午餐補助","source_url":"https://www.nantou.gov.tw/big5/news_content.php?cid=252&dptid=376480000&id=168325","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-yunlin-promise","case_id":"y2026-yunlin","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"競選期間提出將敬老卡點數調整為每月 1,000 點，全年合計 12,000 點。","source_kind":"bulletin","source_title":"雲林縣第 20 屆縣長選舉公報｜3 號劉建國政見欄","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%9B%B2%E6%9E%97%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-chiayi-city-promise","case_id":"y2026-chiayi-city","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"提出成立文化觀光發展推動委員會，協調市府與相關單位串接林業文化、特色街區和周邊觀光資源。","source_kind":"bulletin","source_title":"嘉義市第 12 屆市長選舉公報｜4 號王美惠政見欄","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%98%89%E7%BE%A9%E5%B8%82%E5%B8%82%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-chiayi-county-promise","case_id":"y2026-chiayi-county","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"提出爭取嘉義科學園區第三期，並將用水、用電等基礎設施納入推動重點。","source_kind":"bulletin","source_title":"嘉義縣第 20 屆縣長選舉公報｜2 號蔡易餘政見欄","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%98%89%E7%BE%A9%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-tainan-promise","case_id":"y2026-tainan","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"在 2026 年 11 月 17 日公辦政見發表會提出，將市府工程招標納入法務部採購廉政平台，接受中央監督。","source_kind":"media","source_title":"公視新聞｜2026 年 11 月 18 日報導臺南市長公辦政見發表會","source_url":"https://news.pts.org.tw/article/836252","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-kaohsiung-promise","case_id":"y2026-kaohsiung","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"在 2026 年 11 月 14 日公辦政見發表會提出，將高雄市敬老卡的年度點數提高至 15,000 點。","source_kind":"media","source_title":"中央社｜2026 年 11 月 14 日高雄市長公辦政見發表會","source_url":"https://www.cna.com.tw/news/aloc/202611140167.aspx","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-pingtung-promise","case_id":"y2026-pingtung","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"以高鐵特定區和屏東科學園區作為發展核心，啟動周邊地區的都市更新。","source_kind":"bulletin","source_title":"115 年屏東縣第 20 屆縣長選舉公報，第 1 頁","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%B1%8F%E6%9D%B1%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-hualien-promise","case_id":"y2026-hualien","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"提出組建防災專業團隊，讓防災治理涵蓋不同類型的災害。","source_kind":"bulletin","source_title":"花蓮縣第20屆縣長選舉公報，游淑貞政見","source_url":"https://eebulletin.cec.gov.tw/115/15%E8%8A%B1%E8%93%AE%E7%B8%A3/01%E7%B8%A3%E9%95%B7/%E8%8A%B1%E8%93%AE%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-taitung-promise","case_id":"y2026-taitung","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"提出在各鄉鎮布建公共托育據點，增加家庭可近的托育服務。","source_kind":"bulletin","source_title":"臺東縣第20屆縣長選舉公報，吳秀華政見","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E6%9D%B1%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-penghu-promise","case_id":"y2026-penghu","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"對服務滿三年的醫護人員，規劃每人每月發給 5,000 元留任津貼。","source_kind":"bulletin","source_title":"115 年澎湖縣第 20 屆縣長選舉公報，第 1 頁","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%BE%8E%E6%B9%96%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-kinmen-promise","case_id":"y2026-kinmen","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"為增加金門的老人安養量能，提出興建第二座大同之家的規劃。","source_kind":"bulletin","source_title":"115 年金門縣第 9 屆縣長、縣議員選舉公報（第三選區），第 1 頁","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/06%E7%B8%A3%E5%B8%82%E8%AD%B0%E5%93%A1/115%E5%B9%B4/21%E9%87%91%E9%96%80%E7%B8%A3/%E9%87%91%E9%96%80%E7%B8%A3%E7%AC%AC9%E5%B1%86%E7%B8%A3%E9%95%B7%E3%80%81%E7%B8%A3%E8%AD%B0%E5%93%A1%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1%E6%AD%A3%E9%9D%A2-%E7%AC%AC%E4%B8%89%E5%8D%80.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2026-lienchiang-promise","case_id":"y2026-lienchiang","event_on":"2026-12-08","date_precision":"day","stage":"recorded","headline":"收錄原始政見","note":"提出新船建造規劃，以改善馬祖對外及離島航運。","source_kind":"bulletin","source_title":"115 年連江縣第 9 屆縣長、縣議員選舉公報（第一選區），第 1 頁","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%80%A3%E6%B1%9F%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-wanda-phase-one-1","case_id":"y2022-wanda-phase-one","event_on":"2026-03-05","date_precision":"day","stage":"ongoing","headline":"市府說明完工目標","note":"市府在中和行動治理座談會說明萬大中和線施工進度，提出 2027 年完工目標。","source_kind":"official","source_title":"新北市民政局・2026 年 3 月中和行動治理","source_url":"https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202603050010&id=28","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-wanda-phase-one-2","case_id":"y2022-wanda-phase-one","event_on":"2026-08-03","date_precision":"day","stage":"ongoing","headline":"公布主線動態測試進展","note":"雙北市府視察莒光站至連城錦和站區間。官方表示主線動態測試已於 5 月啟動，進入系統整合驗證階段。","source_kind":"official","source_title":"新北市新聞局・萬大中和線主線動態測試","source_url":"https://www.ntpc.gov.tw/ch/home.jsp?dataserno=14cf07c6385b2c70d914da871f484bc2&id=e8ca970cde5c00e1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-wanda-phase-one-3","case_id":"y2022-wanda-phase-one","event_on":"2026-09-15","date_precision":"day","stage":"ongoing","headline":"總質詢說明道路復舊","note":"市府說明連城路採分段復舊；捷運站周邊工程包含人行道拓寬、植栽與電桿下地。","source_kind":"official","source_title":"新北市新聞局・總質詢與連城路復舊說明","source_url":"https://www.ntpc.gov.tw/ch/home.jsp?dataserno=248aa74a2cf3fe67104af49e071c034e&id=e8ca970cde5c00e1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-wanda-phase-one-4","case_id":"y2022-wanda-phase-one","event_on":"2026-11-01","date_precision":"month","stage":"ongoing","headline":"捷運局公布 11 月工程進度","note":"工程進度專頁列出截至 2026 年 11 月底的施工資料，持續追蹤系統驗證與道路復舊。","source_kind":"project","source_title":"新北捷運局・萬大中和線施工進度","source_url":"https://www.dorts.ntpc.gov.tw/about/routeProgress/8pRG2lkJmb5z","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-sport-center-two-1","case_id":"y2022-sport-center-two","event_on":"2026-08-03","date_precision":"day","stage":"planning","headline":"列入中和推動中的建設","note":"中和行動治理座談會提及推動第二座國民運動中心。","source_kind":"official","source_title":"新北市秘書處・2026 年 8 月中和行動治理","source_url":"https://www.sec.ntpc.gov.tw/home.jsp?act=be4f48068b2b0031&dataserno=358525a21c8f423631b4d8dd6e5cdecd&id=6918f79d690935a2","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-sport-center-two-2","case_id":"y2022-sport-center-two","event_on":"2026-11-19","date_precision":"day","stage":"ongoing","headline":"體育局公布開工","note":"市府舉行開工祈福典禮，體育局表示工程進入興建階段。館址鄰近環狀線橋和站。","source_kind":"official","source_title":"新北市體育局・中和第二國民運動中心開工","source_url":"https://www.t-sports.ntpc.gov.tw/home.jsp?act=be4f48068b2b0031&dataserno=8688e825788678697763da11ef7b6657&id=d127e0ce0f4f407b&mserno=80f554463f3ffb1cdf8c2eca4d6fe9ec","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-guangfu-line-1","case_id":"y2022-guangfu-line","event_on":"2026-03-05","date_precision":"day","stage":"planning","headline":"市府說明啟動評估","note":"市府表示已展開可行性研究，預計在 2026 年內提送中央。","source_kind":"official","source_title":"新北市民政局・2026 年 3 月中和行動治理","source_url":"https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202603050010&id=28","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-guangfu-line-2","case_id":"y2022-guangfu-line","event_on":"2026-09-04","date_precision":"day","stage":"planning","headline":"市級協調小組審查通過","note":"新北市捷運局大事紀登載，可行性研究報告通過市級協調小組審查。","source_kind":"project","source_title":"新北捷運局・大事紀","source_url":"https://www.dorts.ntpc.gov.tw/agency/memorabilia?Page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-guangfu-line-3","case_id":"y2022-guangfu-line","event_on":"2026-09-29","date_precision":"day","stage":"planning","headline":"可行性研究送交通部","note":"新北市段研究提報交通部。現有紀錄支持進入中央審查階段。","source_kind":"project","source_title":"新北捷運局・大事紀","source_url":"https://www.dorts.ntpc.gov.tw/agency/memorabilia?Page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-zhonghe-sewer-phase-three-1","case_id":"y2022-zhonghe-sewer-phase-three","event_on":"2026-03-05","date_precision":"day","stage":"ongoing","headline":"市府說明第三期已動工","note":"水利局在座談會說明中和污水接管情形，並表示第三期工程已開始。","source_kind":"official","source_title":"新北市民政局・2026 年 3 月中和行動治理","source_url":"https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202603050010&id=28","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-zhonghe-sewer-phase-three-2","case_id":"y2022-zhonghe-sewer-phase-three","event_on":"2026-05-11","date_precision":"day","stage":"ongoing","headline":"水利局更新第三期實施計畫","note":"修正計畫說明第三期接管範圍及分標工程，可據此追蹤各標進度。","source_kind":"project","source_title":"新北市水利局・中和污水下水道第三期修正計畫","source_url":"https://www.wrs.ntpc.gov.tw/home.jsp?act=be4f48068b2b0031&dataserno=2fa45ad87c9f3c4a9646f3abecd519b2&id=2838c99ae3b46b5f","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-anbang-childcare-1","case_id":"y2022-anbang-childcare","event_on":"2025-07-11","date_precision":"day","stage":"done","headline":"安邦公托正式啟用","note":"社會局公告中和安邦公共托育中心啟用，是市府所列的第 127 家公共托育中心。","source_kind":"official","source_title":"新北市社會局・中和安邦公托啟用","source_url":"https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202507110042&id=28","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-anbang-housing-1","case_id":"y2022-anbang-housing","event_on":"2024-08-01","date_precision":"month","stage":"ongoing","headline":"辦理社會住宅招租","note":"市府成果資料記錄取得使用執照後辦理招租。","source_kind":"project","source_title":"新北市施政成果網・中和安邦段青年社宅","source_url":"https://wedid.ntpc.gov.tw/governance/detail/1RBlNQ3YLJgY","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-anbang-housing-2","case_id":"y2022-anbang-housing","event_on":"2024-12-01","date_precision":"month","stage":"ongoing","headline":"完成驗收及點交","note":"市府成果資料記錄工程已完成驗收與點交。","source_kind":"project","source_title":"新北市施政成果網・中和安邦段青年社宅","source_url":"https://wedid.ntpc.gov.tw/governance/detail/1RBlNQ3YLJgY","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-anbang-housing-3","case_id":"y2022-anbang-housing","event_on":"2025-03-01","date_precision":"month","stage":"done","headline":"住戶入住","note":"市府成果資料記錄 2025 年 3 月入住，支持住宅案已交付使用。","source_kind":"project","source_title":"新北市施政成果網・中和安邦段青年社宅","source_url":"https://wedid.ntpc.gov.tw/governance/detail/1RBlNQ3YLJgY","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-childcare-120-1","case_id":"y2022-childcare-120","event_on":"2022-11-01","date_precision":"month","stage":"pending","headline":"選舉公報列出家數目標","note":"侯友宜的政見公報在托育項下列出 2022 年全市達 120 家。","source_kind":"bulletin","source_title":"新北市第 4 屆市長選舉公報・侯友宜欄","source_url":"https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/05%E7%9B%B4%E8%BD%84%E5%B8%82%E8%AD%B0%E5%93%A1/111%E5%B9%B4/02%E6%96%B0%E5%8C%97%E5%B8%82/12-%E6%96%B0%E5%8C%97%E5%B8%82%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1-%E7%AC%AC%E5%8D%81%E4%BA%8C%E3%80%81%E5%8D%81%E4%B8%89%E9%81%B8%E5%8D%80.pdf#page=1","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-childcare-120-2","case_id":"y2022-childcare-120","event_on":"2022-12-21","date_precision":"day","stage":"ongoing","headline":"市政會議記錄最後據點裝修","note":"市政會議紀錄記載第 120 家當時接近完成裝修。","source_kind":"meeting","source_title":"新北市政府・2022 年 12 月 21 日市政會議紀錄","source_url":"https://www.ntpc.gov.tw/ch/home.jsp?dataserno=07a7be0cb76a96f9b58fbfa50112da0d&id=cc26771b712271d6","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-childcare-120-3","case_id":"y2022-childcare-120","event_on":"2023-01-16","date_precision":"day","stage":"pending","headline":"聯合開幕確認家數達 120 家","note":"中央社記錄第 114 到 120 家聯合開幕，包含中和數處據點。2022 年底是否已全數營運仍待查證。","source_kind":"media","source_title":"中央社・新北成立第 120 家公托","source_url":"https://www.cna.com.tw/news/aloc/202301160106.aspx","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-yuanshan-slope-1","case_id":"y2022-yuanshan-slope","event_on":"2025-09-01","date_precision":"day","stage":"pending","headline":"區公所公告施工及部分暫停使用","note":"公告預定 2025 年 9 月 1 日開工並暫停部分區域使用，完工及復開有待佐證。","source_kind":"official","source_title":"中和區公所・員山公園滑草坡及地坪修繕公告","source_url":"https://www.zhonghe.ntpc.gov.tw/home.jsp?act=be4f48068b2b0031&dataserno=8172512cbfd8aab4a43098f9ddc9608d&id=f57762b740db24e7","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-sport-center-reopen-1","case_id":"y2022-sport-center-reopen","event_on":"2023-11-10","date_precision":"day","stage":"ongoing","headline":"重新招商並閉館整修","note":"市府成果頁記錄原中心自 2023 年 11 月重新招商並閉館整修。","source_kind":"project","source_title":"新北市施政成果網・中和國民運動中心","source_url":"https://wedid.ntpc.gov.tw/governance/detail/YAyQv5dolmE4","recorded_at":"2026-12-08T06:00:00+00:00"},{"id":"y2022-sport-center-reopen-2","case_id":"y2022-sport-center-reopen","event_on":"2024-04-20","date_precision":"day","stage":"done","headline":"既有場館恢復營運","note":"市府成果頁記載整修後於 2024 年 4 月 20 日正式營運。","source_kind":"project","source_title":"新北市施政成果網・中和國民運動中心","source_url":"https://wedid.ntpc.gov.tw/governance/detail/YAyQv5dolmE4","recorded_at":"2026-12-08T06:00:00+00:00"}],"checks":[{"check_day":"2026-12-08","checked_at":"2026-12-08 06:42:04.312561+00","result":"checked","jurisdictions_checked":22,"events_added":44,"summary":"初次建檔：核對中選會 12 月 4 日當選公告及各縣市首筆政見來源，並匯入中和原檔的九個歷史案件。"}]};
+const BUILD_CONFIG = {"database":{"projectUrl":"https://ryzhinbyqvqtwjyhacyt.supabase.co","publishableKey":"sb_publishable_c_AMl2aFeVnTQpuxyLb9pg_V2i7LydH"},"scheduled":true};
+const ICONS = {
+  radar: '<circle cx="12" cy="12" r="8.25"/><circle cx="12" cy="12" r="4.25"/><path d="m12 12 5.8-5.8"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>',
+  pin: '<path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.4"/>',
+  activity: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
+  time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pending: '<circle cx="12" cy="12" r="9"/><path d="M12 16.5h.01M9.3 9a2.8 2.8 0 1 1 4.6 2.2c-1.3 1-1.9 1.4-1.9 2.3"/>',
+  download: '<path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/>',
+  search: '<circle cx="10.7" cy="10.7" r="5.7"/><path d="m15 15 4 4"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  sort: '<path d="M4 6h16M4 12h11M4 18h6"/>',
+  archive: '<path d="M4 6h16v4H4zM6 10v10h12V10m-9 4h6"/>',
+  file: '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
+  "file-check": '<path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 6 2 2 4-4"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  edit: '<path d="m13 6 5 5M4 20l4.6-.9L20 7.7a2 2 0 0 0 0-2.8l-.9-.9a2 2 0 0 0-2.8 0L4.9 15.4ZM12 20h8"/>',
+  grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+  calendar: '<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 10h16"/>',
+  train: '<rect x="5.5" y="3" width="13" height="14" rx="3"/><path d="M5.5 10h13m-10 7-2 4m9-4 2 4M9 13.5h.01m6 0h.01M12 3v7"/>',
+  heart: '<path d="M12 20s-8-4.6-8-10.1C4 5.8 9 4.2 12 8c3-3.8 8-2.2 8 1.9C20 15.4 12 20 12 20Z"/>',
+  home: '<path d="m3 10 9-7 9 7M5 9v11h14V9m-9 11v-6h4v6"/>',
+  sport: '<path d="m5 9 3-3m8 12 3-3M4 7l4 4m8 2 4 4M6 5l4 4m4 6 4 4M8.5 15.5l7-7M7 17l4-4m2-2 4-4"/>',
+  water: '<path d="M12 3c2.4 3.7 6 7.2 6 11a6 6 0 0 1-12 0c0-3.8 3.6-7.3 6-11Z"/><path d="M9 14a3 3 0 0 0 3 3"/>',
+  tree: '<path d="M12 21v-5m0-13-6 8h3l-4 5h14l-4-5h3Z"/>',
+  link: '<path d="M10 13a3.2 3.2 0 0 0 4.5 0l3.2-3.2a3.2 3.2 0 1 0-4.5-4.5l-1.4 1.4m.2 4.3a3.2 3.2 0 0 0-4.5 0l-3.2 3.2a3.2 3.2 0 1 0 4.5 4.5l1.4-1.4"/>'
+};
+"use strict";
+
+const REGIONS = { north: "北部", central: "中部", south: "南部", east: "東部", islands: "離島" };
+const TOPICS = {
+  transit: ["交通建設", "train"], housing: ["居住與社宅", "home"], care: ["社福與照護", "heart"],
+  economy: ["產業經濟", "grid"], environment: ["環境治理", "water"], education: ["教育", "file"],
+  infrastructure: ["公共建設", "grid"], governance: ["施政與治理", "file-check"], safety: ["防災與安全", "activity"],
+  culture: ["文化觀光", "pin"], sport: ["運動休閒", "sport"], space: ["公共空間", "tree"], other: ["其他議題", "list"]
+};
+const STAGES = { recorded: "已建檔", planning: "規劃中", ongoing: "執行中", done: "已完成", pending: "待查證", delayed: "已延宕" };
+const KINDS = { promise: "政見承諾", policy: "施政紀錄" };
+const SOURCES = {
+  bulletin: "選舉公報", official: "機關公告", project: "施政資料", meeting: "會議紀錄",
+  procurement: "政府採購", media: "媒體報導", other: "其他來源"
+};
+const STORAGE_KEY = "taiwan-civic-watch-connection";
+const YEAR = 2026;
+const PAGE_SIZE = 12;
+const $ = (selector) => document.querySelector(selector);
+const input = $("#search");
+const termSelect = $("#term-filter");
+const citySelect = $("#city-filter");
+const topicSelect = $("#topic-filter");
+const stageSelect = $("#stage-filter");
+const regionButtons = $("#region-filters");
+const kindButtons = $("#kind-filters");
+const caseDialog = $("#case-dialog");
+const connectionDialog = $("#connection-dialog");
+const connectionForm = $("#connection-form");
+
+function escapeHtml(value) {
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value ?? "").replace(/[&<>"']/g, (part) => entities[part]);
+}
+
+function icon(name) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    (ICONS[name] || ICONS.file) + "</svg>";
+}
+
+function safeUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
+  } catch { return ""; }
+}
+
+function sourceLink(url, label) {
+  const address = safeUrl(url);
+  return address ? '<a class="source-link" href="' + escapeHtml(address) + '" target="_blank" rel="noopener noreferrer">' +
+    icon("link") + '<span>' + escapeHtml(label) + "</span></a>" : "";
+}
+
+function dateLabel(value, precision = "day") {
+  const date = String(value || "").slice(0, precision === "month" ? 7 : 10);
+  return /^\d{4}-\d{2}(-\d{2})?$/.test(date) ? date.replaceAll("-", ".") : "";
+}
+
+function dateTag(value, precision) {
+  const date = dateLabel(value, precision);
+  return date ? '<time datetime="' + date.replaceAll(".", "-") + '">' + date + "</time>" : "";
+}
+
+function textOptions(items) {
+  return items.map(([value, label]) =>
+    '<option value="' + escapeHtml(value) + '">' + escapeHtml(label) + "</option>"
+  ).join("");
+}
+
+function setOptions(control, items, initial) {
+  const current = control.options.length ? control.value : initial;
+  control.innerHTML = textOptions(items);
+  control.value = items.some(([key]) => key === current) ? current : items[0][0];
+}
+
+function idPattern(value) {
+  return typeof value === "string" && /^[a-z0-9][a-z0-9-]{0,119}$/.test(value);
+}
+
+function termKey(cityId, year) {
+  return cityId + "/" + year;
+}
+
+function byEvidenceDate(a, b) {
+  return b.event_on.localeCompare(a.event_on) ||
+    b.recorded_at.localeCompare(a.recorded_at) || a.id.localeCompare(b.id);
+}
+
+function buildModel(snapshot) {
+  const keys = ["jurisdictions", "terms", "cases", "events", "checks"];
+  if (!snapshot || !keys.every((key) => Array.isArray(snapshot[key])) || !snapshot.jurisdictions.length) {
+    throw new Error("專案還沒有完整的政見觀測站資料。");
+  }
+  const cities = [...snapshot.jurisdictions].sort((a, b) => a.ordinal - b.ordinal);
+  const cityMap = new Map(cities.map((city) => [city.id, city]));
+  const termMap = new Map(snapshot.terms.map((term) => [termKey(term.jurisdiction_id, term.election_year), term]));
+  const events = new Map();
+  for (const event of snapshot.events) {
+    if (!idPattern(event.case_id) || !idPattern(event.id) || !dateLabel(event.event_on)) continue;
+    const entries = events.get(event.case_id) || [];
+    entries.push(event);
+    events.set(event.case_id, entries);
+  }
+  const rows = [];
+  for (const record of snapshot.cases) {
+    const city = cityMap.get(record.jurisdiction_id);
+    const term = termMap.get(termKey(record.jurisdiction_id, record.election_year));
+    if (!city || !term || !idPattern(record.id) || !Object.hasOwn(KINDS, record.kind)) continue;
+    const timeline = (events.get(record.id) || []).sort(byEvidenceDate);
+    const latest = timeline[0];
+    const stage = latest && Object.hasOwn(STAGES, latest.stage) ? latest.stage : "pending";
+    const topic = Object.hasOwn(TOPICS, record.topic) ? record.topic : "other";
+    const keywords = [record.title, record.summary, record.owner_label, record.scope_label, city.name,
+      term.executive_name, TOPICS[topic][0], ...timeline.flatMap((event) => [event.headline, event.source_title])];
+    rows.push({ record, city, term, timeline, latest, stage, topic, search: normalize(keywords.join(" ")) });
+  }
+  rows.sort((a, b) => {
+    const byDate = (b.latest?.event_on || "").localeCompare(a.latest?.event_on || "");
+    return byDate || a.city.ordinal - b.city.ordinal || a.record.title.localeCompare(b.record.title, "zh-TW");
+  });
+  return {
+    cities, cityMap, termMap, rows, years: [...new Set(snapshot.terms.map((term) => term.election_year))].sort((a, b) => b - a),
+    checks: [...snapshot.checks].sort((a, b) => b.check_day.localeCompare(a.check_day)),
+    evidenceCount: rows.reduce((total, row) => total + row.timeline.length, 0)
+  };
+}
+
+let model = buildModel(BUILT_IN_DATA);
+let activeRegion = "";
+let activeKind = "";
+let visibleRows = PAGE_SIZE;
+let openCaseId = "";
+let viewHash = "#cases";
+let config = loadConfig();
+let loading = false;
+let sourceMode = "snapshot";
+
+function normalize(value) {
+  return value.normalize("NFKC").toLowerCase().replaceAll("台", "臺");
+}
+
+function statusTag(status) {
+  const key = Object.hasOwn(STAGES, status) ? status : "pending";
+  return '<span class="status ' + key + '">' + STAGES[key] + "</span>";
+}
+
+function setMetrics() {
+  $("#metric-cities").textContent = model.cities.length;
+  $("#metric-promises").textContent = model.rows.filter((row) => row.record.kind === "promise").length;
+  $("#metric-policies").textContent = model.rows.filter((row) => row.record.kind === "policy").length;
+  $("#metric-evidence").textContent = model.evidenceCount;
+  $("#term-note").textContent = "2026 年當選名單 · 依中選會 12 月 4 日公告";
+}
+
+function renderCities() {
+  const tally = new Map();
+  for (const { record, city } of model.rows) {
+    if (record.election_year === YEAR && record.kind === "promise") {
+      tally.set(city.id, (tally.get(city.id) || 0) + 1);
+    }
+  }
+  const cities = model.cities.filter((city) => !activeRegion || city.region === activeRegion);
+  $("#city-grid").innerHTML = cities.map((city) => {
+    const term = model.termMap.get(termKey(city.id, YEAR));
+    const count = tally.get(city.id) || 0;
+    const selected = citySelect.value === city.id ? ' aria-current="true"' : "";
+    return '<a class="city-card" href="#cases" data-city="' + escapeHtml(city.id) + '"' + selected + '>' +
+      '<span class="city-area"><span class="area-dot ' + escapeHtml(city.region) + '" aria-hidden="true"></span>' +
+      escapeHtml(REGIONS[city.region]) + "</span><h3>" + escapeHtml(city.name) + "</h3><p>" +
+      escapeHtml(term?.executive_name || "待查證") + '</p><span class="city-card-count">' +
+      (count ? count + " 項政見" : "待建檔") + "</span></a>";
+  }).join("");
+  for (const button of regionButtons.children) {
+    button.setAttribute("aria-pressed", String(button.dataset.region === activeRegion));
+  }
+}
+
+function renderCityProfile() {
+  const element = $("#city-profile");
+  const city = model.cityMap.get(citySelect.value);
+  element.hidden = !city;
+  if (!city) return;
+  const year = Number(termSelect.value) || YEAR;
+  const term = model.termMap.get(termKey(city.id, year));
+  const identity = term ? term.executive_name + " · " + term.election_year + " 年選舉當選" : "該屆資料尚未收錄";
+  element.innerHTML = "<div><h3>" + escapeHtml(city.name) + "</h3><p>" + escapeHtml(identity) +
+    (term ? " · 任期自 " + dateLabel(term.term_start) + " 起" : "") + '</p></div><div class="city-profile-links">' +
+    sourceLink(term?.bulletin_url, "選舉公報") + sourceLink(term?.result_url, "當選公告") +
+    sourceLink(city.government_url, "縣市政府") + "</div>";
+}
+
+function filteredRows() {
+  const words = normalize(input.value).trim().split(/\s+/).filter(Boolean);
+  return model.rows.filter(({ record, city, topic, stage, search }) =>
+    (!termSelect.value || String(record.election_year) === termSelect.value) &&
+    (!citySelect.value || city.id === citySelect.value) &&
+    (!activeKind || record.kind === activeKind) &&
+    (!topicSelect.value || topic === topicSelect.value) &&
+    (!stageSelect.value || stage === stageSelect.value) &&
+    words.every((word) => search.includes(word))
+  );
+}
+
+function recordCard({ record, city, topic, stage, latest }) {
+  const [topicLabel, topicIcon] = TOPICS[topic];
+  return '<article><a class="record-card" href="#case/' + record.id + '"><div class="card-top">' +
+    '<span class="card-category"><span class="category-icon ' + topic + '">' + icon(topicIcon) +
+    "</span>" + topicLabel + "</span>" + statusTag(stage) + '</div><p class="card-meta">' +
+    escapeHtml(city.name) + " · " + escapeHtml(record.owner_label) + " · " + KINDS[record.kind] +
+    '</p><h3>' + escapeHtml(record.title) + '</h3><p class="card-summary">' + escapeHtml(record.summary) +
+    '</p><div class="card-footer"><span>' + icon("calendar") +
+    (latest ? dateTag(latest.event_on, latest.date_precision) : "待查證") +
+    '</span><span class="card-link">' + icon("file") + "查看詳情</span></div></a></article>";
+}
+
+function renderCases() {
+  const rows = filteredRows();
+  const shown = rows.slice(0, visibleRows);
+  $("#record-grid").innerHTML = shown.map(recordCard).join("");
+  $("#empty-state").hidden = Boolean(rows.length);
+  $("#show-more").hidden = shown.length === rows.length;
+  $("#csv-export").disabled = !rows.length;
+  $("#results-count").textContent = shown.length < rows.length ?
+    "共 " + rows.length + " 筆，顯示 " + shown.length + " 筆" : "共 " + rows.length + " 筆";
+  kindButtons.querySelectorAll("[data-kind]").forEach((element) => {
+    element.setAttribute("aria-pressed", String(element.dataset.kind === activeKind));
+  });
+  renderCityProfile();
+}
+
+function renderActivity() {
+  const lastChecks = model.checks.slice(0, 4);
+  $("#daily-description").textContent = BUILD_CONFIG.scheduled ?
+    "每日約上午 8 時（台灣時間）查詢公開資料。" : "呈現近期查證的縣市與來源紀錄。";
+  $("#daily-list").innerHTML = lastChecks.length ? lastChecks.map((check) =>
+    '<li class="check-entry"><div class="check-entry-head">' + dateTag(check.check_day) +
+    '<span class="check-stage ' + (check.result === "partial" ? "partial" : "") + '">' +
+    (check.result === "partial" ? "部分查證" : "已核對") + '</span></div><strong>' +
+    Number(check.jurisdictions_checked) + " 縣市 · 新增 " + Number(check.events_added) + " 筆紀錄" +
+    '</strong><p class="check-summary">' + escapeHtml(check.summary) + "</p></li>"
+  ).join("") : '<li class="daily-empty">目前快照尚無每日查證紀錄。</li>';
+  $("#hero-scan").innerHTML = "每日查證<small>" +
+    (lastChecks[0] ? "最近核對 " + dateLabel(lastChecks[0].check_day) : "查證與更新紀錄") + "</small>";
+  const actual = model.rows.filter((row) => row.latest && row.latest.stage !== "recorded");
+  const recent = (actual.length ? actual : model.rows).filter((row) => row.latest).slice(0, 4);
+  $("#recent-list").innerHTML = recent.map(({ record, city, latest }) =>
+    '<li><a href="#case/' + record.id + '">' + dateTag(latest.event_on, latest.date_precision) +
+    "<strong>" + escapeHtml(city.name) + " · " + escapeHtml(latest.headline) +
+    "</strong><small>" + escapeHtml(record.title) + "</small></a></li>"
+  ).join("");
+}
+
+function renderSourceMode() {
+  const labels = {
+    live: "Supabase 已連線。案件與每日查證紀錄來自資料庫。",
+    snapshot: "目前顯示 2026.12.08 建檔快照。連線後會讀取最新紀錄。",
+    loading: "正在從 Supabase 讀取資料。",
+    offline: "暫時無法讀取 Supabase，顯示最近一次可用資料。"
+  };
+  $("#source-mode").textContent = labels[sourceMode];
+  $("#sync-label").textContent = sourceMode === "live" ? "Supabase 已連線" : "資料連線";
+  for (const id of ["#sync-button", "#sync-aside"]) $(id).setAttribute("aria-busy", String(loading));
+}
+
+function renderDashboard() {
+  setOptions(termSelect, [["", "全部任期"], ...model.years.map((year) => [String(year), year + "–" + (year + 4)])], String(YEAR));
+  setOptions(citySelect, [["", "全部縣市"], ...model.cities.map((city) => [city.id, city.name])], "");
+  setMetrics();
+  renderCities();
+  renderCases();
+  renderActivity();
+  renderSourceMode();
+}
+
+function scrollToCases() {
+  $("#cases").scrollIntoView({ block: "start" });
+}
+
+function applyCity(id) {
+  citySelect.value = id;
+  termSelect.value = String(YEAR);
+  topicSelect.value = "";
+  stageSelect.value = "";
+  input.value = "";
+  activeKind = "";
+  visibleRows = PAGE_SIZE;
+  renderCities();
+  renderCases();
+  scrollToCases();
+}
+
+function detailBlock(title, body, classy = "") {
+  return '<section class="detail-section ' + classy + '"><h3>' + title + "</h3>" + body + "</section>";
+}
+
+function renderCase(id, focus = true) {
+  openCaseId = id;
+  const row = model.rows.find((item) => item.record.id === id);
+  if (!row) {
+    $("#case-detail").innerHTML = '<h2 class="detail-title" id="detail-title" tabindex="-1">找不到這筆案件</h2><p>請重新讀取平台資料，或回到案件清單。</p>';
+  } else {
+    const { record, city, term, timeline, topic, stage } = row;
+    const facts = [
+      ["任期", term.election_year + "–" + (term.election_year + 4)],
+      ["承諾人／主責機關", record.owner_label],
+      ["適用範圍", record.scope_label],
+      ["原訂時程", record.deadline || "來源未載明"]
+    ];
+    const events = timeline.map((event) =>
+      '<li><div class="event-top">' + dateTag(event.event_on, event.date_precision) + statusTag(event.stage) +
+      "</div><h4>" + escapeHtml(event.headline) + "</h4><p>" + escapeHtml(event.note) + "</p>" +
+      sourceLink(event.source_url, event.source_title + " · " + (SOURCES[event.source_kind] || "來源")) + "</li>"
+    ).join("");
+    $("#case-detail").innerHTML = '<div class="detail-badges">' + statusTag(stage) +
+      '<span class="card-meta">' + escapeHtml(city.name) + " · " + KINDS[record.kind] + " · " + TOPICS[topic][0] +
+      '</span></div><h2 class="detail-title" id="detail-title" tabindex="-1">' + escapeHtml(record.title) +
+      '</h2><dl class="detail-facts">' + facts.map(([label, value]) => "<div><dt>" + label +
+        "</dt><dd>" + escapeHtml(value) + "</dd></div>").join("") + "</dl>" +
+      detailBlock(record.kind === "promise" ? "承諾內容" : "政策範圍", "<p>" + escapeHtml(record.summary) + "</p>") +
+      detailBlock("查證時間軸", events ? '<ol class="timeline">' + events + "</ol>" : "<p>待補原始來源。</p>") +
+      (record.evidence_needed ? detailBlock("下一步查證", "<p>" + escapeHtml(record.evidence_needed) + "</p>", "follow-up") : "") +
+      detailBlock("選舉與機關來源", '<div class="city-profile-links">' + sourceLink(term.bulletin_url, "該屆選舉公報") +
+        sourceLink(term.result_url, "當選公告") + "</div>");
+  }
+  if (!caseDialog.open) caseDialog.showModal();
+  if (focus) {
+    caseDialog.scrollTop = 0;
+    $("#detail-title").focus({ preventScroll: true });
+  }
+}
+
+function route() {
+  const hash = window.location.hash;
+  const deepLink = /^#case\/([a-z0-9-]{1,80})$/.exec(hash);
+  if (deepLink) {
+    renderCase(deepLink[1]);
+    return;
+  }
+  viewHash = ["#cities", "#cases", "#method", "#daily"].includes(hash) ? hash : "#cities";
+  if (caseDialog.open) caseDialog.close();
+  document.querySelectorAll(".main-nav a").forEach((link) => {
+    if (link.getAttribute("href") === viewHash) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+function parseConfig(candidate) {
+  let url;
+  try { url = new URL(candidate.projectUrl); }
+  catch { throw new Error("請使用專案的 https://…supabase.co 網址。"); }
+  const key = String(candidate.publishableKey || "").trim();
+  if (url.protocol !== "https:" || !/^[a-z0-9-]+\.supabase\.co$/.test(url.hostname) ||
+    url.username || url.password || url.port || url.pathname !== "/" || url.search || url.hash) {
+    throw new Error("請使用專案的 https://…supabase.co 網址。");
+  }
+  if (!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) throw new Error("請填入 sb_publishable_ 開頭的 Publishable key。");
+  return { projectUrl: url.origin, publishableKey: key };
+}
+
+function loadConfig() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) return parseConfig(saved);
+  } catch { /* Inspect the preconfigured project if local settings are unavailable. */ }
+  try { return BUILD_CONFIG.database ? parseConfig(BUILD_CONFIG.database) : null; }
+  catch { return null; }
+}
+
+async function readSnapshot(candidate) {
+  const { projectUrl, publishableKey } = parseConfig(candidate);
+  const response = await fetch(projectUrl + "/rest/v1/rpc/civic_watch_snapshot", {
+    headers: { apikey: publishableKey, Accept: "application/json" },
+    cache: "no-store",
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) {
+    if (response.status === 401 || response.status === 403) throw new Error("專案未允許這把讀取金鑰。");
+    if (response.status === 404) throw new Error("專案未找到觀測站資料介面。");
+    throw new Error("資料庫讀取失敗。請稍後重試。");
+  }
+  return buildModel(await response.json());
+}
+
+async function refresh(candidate, save = false) {
+  if (loading) return false;
+  loading = true;
+  const previousMode = sourceMode;
+  sourceMode = "loading";
+  renderSourceMode();
+  try {
+    const updated = await readSnapshot(candidate);
+    model = updated;
+    config = parseConfig(candidate);
+    sourceMode = "live";
+    if (save) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); }
+      catch { /* This page can still use the connected project. */ }
+    }
+    renderDashboard();
+    if (caseDialog.open && openCaseId) renderCase(openCaseId, false);
+    return true;
+  } catch (error) {
+    sourceMode = save ? previousMode : "offline";
+    if (save) {
+      const element = $("#connection-error");
+      element.textContent = error.name === "TimeoutError" ? "連線逾時。請重新確認專案狀態。" : error.message;
+      element.hidden = false;
+    }
+    return false;
+  } finally {
+    loading = false;
+    renderSourceMode();
+  }
+}
+
+function openConnection() {
+  if (loading || connectionDialog.open) return;
+  $("#connection-error").hidden = true;
+  connectionForm.elements.namedItem("projectUrl").value = config?.projectUrl || "";
+  connectionForm.elements.namedItem("publishableKey").value = config?.publishableKey || "";
+  connectionDialog.showModal();
+}
+
+function exportCSV() {
+  const csvRows = [["縣市", "當選人", "選舉年", "類型", "議題", "案件", "狀態", "承諾人／主責機關",
+    "原訂時程", "最近紀錄日期", "最近來源"]];
+  for (const { record, city, term, topic, stage, latest } of filteredRows()) {
+    csvRows.push([city.name, term.executive_name, record.election_year, KINDS[record.kind], TOPICS[topic][0],
+      record.title, STAGES[stage], record.owner_label, record.deadline || "", latest?.event_on || "", latest?.source_url || ""]);
+  }
+  const csv = "\uFEFF" + csvRows.map((row) => row.map((value) => {
+    const text = String(value);
+    const literal = /^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(text) ? "'" + text : text;
+    return '"' + literal.replaceAll('"', '""') + '"';
+  }).join(",")).join("\r\n");
+  const address = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = Object.assign(document.createElement("a"), { href: address, download: "Taiwan-Civic-Watch.csv" });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(address), 1200);
+}
+
+function drawTaiwan() {
+  const canvas = $("#taiwan-art");
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  const ctx = canvas.getContext("2d");
+  if (!ctx || !width || !height) return;
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  ctx.scale(ratio, ratio);
+  const unit = height * .238;
+  const point = ([lon, lat]) => [width * .62 + (lon - 120.85) * unit * 1.38, height * .52 + (23.62 - lat) * unit];
+  const outline = [
+    [121.57,25.29],[121.67,25.18],[121.91,25.15],[122,25.01],[121.85,24.84],[121.84,24.64],
+    [121.77,24.43],[121.72,24.26],[121.67,24.07],[121.55,23.85],[121.48,23.59],[121.4,23.34],
+    [121.31,23.15],[121.16,22.94],[121.07,22.61],[120.94,22.28],[120.85,22.10],[120.86,21.94],
+    [120.73,21.9],[120.67,22.04],[120.63,22.24],[120.48,22.35],[120.36,22.51],[120.18,22.71],
+    [120.11,22.91],[120.03,23.10],[120.09,23.33],[120.10,23.54],[120.22,23.67],[120.25,23.86],
+    [120.35,24.02],[120.47,24.19],[120.59,24.34],[120.64,24.54],[120.79,24.63],[120.92,24.81],
+    [121.04,24.96],[121.18,25.10],[121.33,25.19],[121.44,25.27]
+  ];
+  const plot = (points) => {
+    ctx.beginPath();
+    points.forEach((coord, i) => {
+      const [x, y] = point(coord);
+      if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    });
+  };
+
+  for (let y = 13; y < height; y += 22) {
+    for (let x = 12; x < width; x += 22) {
+      const alpha = x % 5 === 0 ? .20 : .10;
+      ctx.fillStyle = "rgba(184,225,189," + alpha + ")";
+      ctx.fillRect(x, y, 1.35, 1.35);
+    }
+  }
+  plot(outline);
+  ctx.closePath();
+  ctx.save();
+  ctx.shadowColor = "#afed9260";
+  ctx.shadowBlur = 20;
+  ctx.strokeStyle = "#bfeaa880";
+  ctx.lineWidth = 2.4;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#76a56e38";
+  ctx.fill();
+  ctx.clip();
+
+  for (let i = -11; i <= 12; i += 1) {
+    const line = [];
+    for (let n = 0; n <= 48; n += 1) {
+      const lat = 21.6 + n * .09;
+      const lon = 121.03 + i * .083 + Math.sin(n * .24 + i * .18) * .10;
+      line.push([lon, lat]);
+    }
+    plot(line);
+    ctx.strokeStyle = "#c4eca947";
+    ctx.lineWidth = .65;
+    ctx.stroke();
+  }
+  ctx.restore();
+  const markers = [[121.52,25.04],[121.46,25.02],[121.74,25.13],[121.30,24.99],[120.96,24.81],
+    [121.01,24.82],[121.75,24.75],[120.82,24.56],[120.67,24.15],[120.54,24.07],
+    [120.69,23.92],[120.43,23.70],[120.45,23.48],[120.29,23.44],[120.21,23.00],
+    [120.30,22.63],[120.48,22.67],[121.60,23.98],[121.14,22.76],[119.57,23.56],
+    [118.31,24.43],[119.95,26.15]];
+  for (const [index, marker] of markers.entries()) {
+    const [x, y] = point(marker);
+    ctx.beginPath();
+    ctx.arc(x, y, index % 4 === 0 ? 8 : 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#d9f89632";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x, y, index % 4 === 0 ? 3.8 : 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#d9f896";
+    ctx.fill();
+  }
+}
+
+document.querySelectorAll("[data-icon]").forEach((element) => { element.innerHTML = icon(element.dataset.icon); });
+regionButtons.innerHTML = [["", "全台"], ...Object.entries(REGIONS)].map(([key, name]) =>
+  '<button type="button" data-region="' + key + '" aria-pressed="' + String(!key) + '">' + name + "</button>"
+).join("");
+topicSelect.innerHTML = textOptions([["", "全部議題"], ...Object.entries(TOPICS).map(([key, [label]]) => [key, label])]);
+stageSelect.innerHTML = textOptions([["", "全部狀態"], ...Object.entries(STAGES)]);
+renderDashboard();
+route();
+drawTaiwan();
+if (typeof ResizeObserver === "function") new ResizeObserver(drawTaiwan).observe($("#taiwan-art"));
+
+regionButtons.addEventListener("click", (event) => {
+  const selected = event.target.closest("[data-region]");
+  if (!selected) return;
+  activeRegion = selected.dataset.region;
+  renderCities();
+});
+$("#city-grid").addEventListener("click", (event) => {
+  const card = event.target.closest("[data-city]");
+  if (!card || !model.cityMap.has(card.dataset.city)) return;
+  applyCity(card.dataset.city);
+});
+kindButtons.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-kind]");
+  if (!button) return;
+  activeKind = button.dataset.kind;
+  visibleRows = PAGE_SIZE;
+  renderCases();
+});
+input.addEventListener("input", () => { visibleRows = PAGE_SIZE; renderCases(); });
+for (const select of [termSelect, citySelect, topicSelect, stageSelect]) {
+  select.addEventListener("change", () => {
+    visibleRows = PAGE_SIZE;
+    if (select === citySelect) renderCities();
+    renderCases();
+  });
+}
+$("#reset-filters").addEventListener("click", () => {
+  input.value = "";
+  termSelect.value = String(YEAR);
+  citySelect.value = "";
+  topicSelect.value = "";
+  stageSelect.value = "";
+  activeKind = "";
+  visibleRows = PAGE_SIZE;
+  renderCities();
+  renderCases();
+});
+$("#show-more").addEventListener("click", () => { visibleRows += PAGE_SIZE; renderCases(); });
+$("#csv-export").addEventListener("click", exportCSV);
+$("#sync-button").addEventListener("click", openConnection);
+$("#sync-aside").addEventListener("click", () => { if (config) void refresh(config); else openConnection(); });
+connectionForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  $("#connection-error").hidden = true;
+  const candidate = Object.fromEntries(new FormData(connectionForm));
+  const submit = $("#connection-submit");
+  submit.disabled = true;
+  try { if (await refresh(candidate, true)) connectionDialog.close(); }
+  finally { submit.disabled = false; }
+});
+for (const dialog of [caseDialog, connectionDialog]) {
+  dialog.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", () => dialog.close()));
+}
+caseDialog.addEventListener("close", () => {
+  openCaseId = "";
+  if (window.location.hash.startsWith("#case/")) window.history.replaceState(null, "", viewHash);
+});
+window.addEventListener("hashchange", route);
+if (config) void refresh(config);
+</script>
+</body>
+</html>
