@@ -115,7 +115,7 @@
           <ul class="recent-list" id="daily-list"></ul>
         </section>
         <section class="side-card" aria-labelledby="recent-title">
-          <div class="side-title"><span data-icon="file-check"></span><h2 id="recent-title">近期證據</h2></div>
+          <div class="side-title"><span data-icon="file-check"></span><h2 id="recent-title">全台觀測焦點</h2></div>
           <ul class="recent-list" id="recent-list"></ul>
         </section>
         <section class="side-card data-card" aria-labelledby="data-title">
@@ -401,6 +401,26 @@ function filteredRows() {
   );
 }
 
+function nationwideOrder(rows) {
+  const cityLeads = new Map();
+  for (const row of rows) {
+    if (!cityLeads.has(row.city.id)) cityLeads.set(row.city.id, row);
+  }
+  const regionGroups = new Map(Object.keys(REGIONS).map((region) => [region, []]));
+  for (const row of cityLeads.values()) {
+    if (!regionGroups.has(row.city.region)) regionGroups.set(row.city.region, []);
+    regionGroups.get(row.city.region).push(row);
+  }
+  const leads = [];
+  for (let index = 0; leads.length < cityLeads.size; index += 1) {
+    for (const group of regionGroups.values()) {
+      if (group[index]) leads.push(group[index]);
+    }
+  }
+  const leadIds = new Set(leads.map(({ record }) => record.id));
+  return [...leads, ...rows.filter(({ record }) => !leadIds.has(record.id))];
+}
+
 function recordCard({ record, city, topic, stage, latest }) {
   const [topicLabel, topicIcon] = TOPICS[topic];
   return '<article><a class="record-card" href="#case/' + record.id + '"><div class="card-top">' +
@@ -415,7 +435,8 @@ function recordCard({ record, city, topic, stage, latest }) {
 
 function renderCases() {
   const rows = filteredRows();
-  const shown = rows.slice(0, visibleRows);
+  const ordered = citySelect.value ? rows : nationwideOrder(rows);
+  const shown = ordered.slice(0, visibleRows);
   $("#record-grid").innerHTML = shown.map(recordCard).join("");
   $("#empty-state").hidden = Boolean(rows.length);
   $("#show-more").hidden = shown.length === rows.length;
@@ -443,13 +464,20 @@ function renderActivity() {
   ).join("") : '<li class="daily-empty">目前快照尚無每日查證紀錄。</li>';
   $("#hero-scan").innerHTML = "每日查證<small>" +
     (lastChecks[0] ? "最近核對 " + dateLabel(lastChecks[0].check_day) : "查證與更新紀錄") + "</small>";
-  const actual = model.rows.filter((row) => row.latest && row.latest.stage !== "recorded");
-  const recent = (actual.length ? actual : model.rows).filter((row) => row.latest).slice(0, 4);
-  $("#recent-list").innerHTML = recent.map(({ record, city, latest }) =>
-    '<li><a href="#case/' + record.id + '">' + dateTag(latest.event_on, latest.date_precision) +
-    "<strong>" + escapeHtml(city.name) + " · " + escapeHtml(latest.headline) +
-    "</strong><small>" + escapeHtml(record.title) + "</small></a></li>"
-  ).join("");
+  const originals = new Set(["bulletin", "official", "project", "meeting", "procurement"]);
+  const highlights = new Map();
+  for (const row of model.rows) {
+    if (row.record.election_year !== YEAR || highlights.has(row.city.region)) continue;
+    const evidence = row.timeline.find((event) => originals.has(event.source_kind));
+    if (evidence) highlights.set(row.city.region, { ...row, evidence });
+  }
+  const focusRows = Object.keys(REGIONS).map((region) => highlights.get(region)).filter(Boolean);
+  $("#recent-list").innerHTML = focusRows.length ? focusRows.map(({ record, city, evidence }) =>
+    '<li><a href="#case/' + record.id + '"><small>' + escapeHtml(REGIONS[city.region]) + " · " +
+    escapeHtml(city.name) + '</small><strong>' + escapeHtml(record.title) + '</strong><small>' +
+    escapeHtml(SOURCES[evidence.source_kind]) + " · " + dateLabel(evidence.event_on, evidence.date_precision) +
+    "</small></a></li>"
+  ).join("") : '<li class="daily-empty">目前快照尚無可顯示的原始來源。</li>';
 }
 
 function renderSourceMode() {
