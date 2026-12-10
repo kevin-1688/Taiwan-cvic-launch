@@ -32,10 +32,10 @@ const ICONS = {
 };
 const REGIONS = { north: "北部", central: "中部", south: "南部", east: "東部", islands: "離島" };
 const TOPICS = {
-  transit: ["交通建設", "train"], housing: ["居住與社宅", "home"], care: ["社福與照護", "heart"],
-  economy: ["產業經濟", "grid"], environment: ["環境治理", "water"], education: ["教育", "file"],
-  infrastructure: ["公共建設", "grid"], governance: ["施政與治理", "file-check"], safety: ["防災與安全", "activity"],
-  culture: ["文化觀光", "pin"], sport: ["運動休閒", "sport"], space: ["公共空間", "tree"], other: ["其他議題", "list"]
+  transit: "交通建設", housing: "居住與社宅", care: "社福與照護",
+  economy: "產業經濟", environment: "環境治理", education: "教育",
+  infrastructure: "公共建設", governance: "施政與治理", safety: "防災與安全",
+  culture: "文化觀光", sport: "運動休閒", space: "公共空間", other: "其他議題"
 };
 const STAGES = { recorded: "已建檔", planning: "規劃中", ongoing: "執行中", done: "已完成", pending: "待查證", delayed: "已延宕" };
 const KINDS = { promise: "政見承諾", policy: "施政紀錄" };
@@ -48,7 +48,7 @@ const YEAR = 2026;
 const PAGE_SIZE = 12;
 const $ = (selector) => document.querySelector(selector);
 const page = document.body.dataset.page;
-const filters = new URLSearchParams(window.location.search);
+let filters = new URLSearchParams(window.location.search);
 const input = $("#search");
 const termSelect = $("#term-filter");
 const citySelect = $("#city-filter");
@@ -142,7 +142,7 @@ function buildModel(snapshot) {
     const stage = latest && Object.hasOwn(STAGES, latest.stage) ? latest.stage : "pending";
     const topic = Object.hasOwn(TOPICS, record.topic) ? record.topic : "other";
     const keywords = [record.title, record.summary, record.owner_label, record.scope_label, city.name,
-      term.executive_name, TOPICS[topic][0], ...timeline.flatMap((event) => [event.headline, event.source_title])];
+      term.executive_name, TOPICS[topic], ...timeline.flatMap((event) => [event.headline, event.source_title])];
     rows.push({ record, city, term, timeline, latest, stage, topic, search: normalize(keywords.join(" ")) });
   }
   rows.sort((a, b) => {
@@ -158,8 +158,8 @@ function buildModel(snapshot) {
 
 let model = buildModel(BUILT_IN_DATA);
 let activeRegion = "";
-let activeKind = Object.hasOwn(KINDS, filters.get("kind")) ? filters.get("kind") : "";
-let visibleRows = PAGE_SIZE;
+let activeKind = "";
+let visiblePage = 1;
 let openCaseId = "";
 let config = loadConfig();
 let loading = false;
@@ -169,9 +169,9 @@ function normalize(value) {
   return value.normalize("NFKC").toLowerCase().replaceAll("台", "臺");
 }
 
-function statusTag(status) {
+function statusTag(status, id = "") {
   const key = Object.hasOwn(STAGES, status) ? status : "pending";
-  return '<span class="status ' + key + '">' + STAGES[key] + "</span>";
+  return '<span class="status ' + key + '"' + (id ? ' id="' + escapeHtml(id) + '"' : "") + ">" + STAGES[key] + "</span>";
 }
 
 function setMetrics() {
@@ -249,30 +249,40 @@ function nationwideOrder(rows) {
   return [...leads, ...rows.filter(({ record }) => !leadIds.has(record.id))];
 }
 
-function recordCard({ record, city, topic, stage, latest }) {
-  const [topicLabel, topicIcon] = TOPICS[topic];
-  return '<article><a class="record-card" href="#case/' + record.id + '"><div class="card-top">' +
-    '<span class="card-category"><span class="category-icon ' + topic + '">' + icon(topicIcon) +
-    "</span>" + topicLabel + "</span>" + statusTag(stage) + '</div><p class="card-meta">' +
-    escapeHtml(city.name) + " · " + escapeHtml(record.owner_label) + " · " + KINDS[record.kind] +
-    '</p><h3>' + escapeHtml(record.title) + '</h3><p class="card-summary">' + escapeHtml(record.summary) +
-    '</p><div class="card-footer"><span>' + icon("calendar") +
-    (latest ? dateTag(latest.event_on, latest.date_precision) : "待查證") +
-    '</span><span class="card-link">' + icon("file") + "查看詳情</span></div></a></article>";
+function recordCard({ record, city, topic, stage }) {
+  const titleId = "title-" + record.id;
+  const metaId = "meta-" + record.id;
+  const stageId = "stage-" + record.id;
+  return '<article><a class="record-card" href="#case/' + record.id + '" aria-labelledby="' + titleId +
+    ' ' + metaId + ' ' + stageId + '"><div class="card-top"><p class="card-meta" id="' + metaId + '">' +
+    escapeHtml(city.name) + " · " + TOPICS[topic] + "</p>" + statusTag(stage, stageId) +
+    '</div><div class="card-heading"><h2 id="' + titleId + '">' + escapeHtml(record.title) +
+    '</h2><span class="card-arrow">' + icon("chevron") + '</span></div><p class="card-summary">' +
+    escapeHtml(record.summary) + "</p></a></article>";
 }
 
 function renderCases() {
   const rows = filteredRows();
   const ordered = citySelect.value ? rows : nationwideOrder(rows);
-  const shown = ordered.slice(0, visibleRows);
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  const requestedPage = Number(filters.get("page"));
+  visiblePage = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, pages) : 1;
+  const start = (visiblePage - 1) * PAGE_SIZE;
+  const shown = ordered.slice(start, start + PAGE_SIZE);
   $("#record-grid").innerHTML = shown.map(recordCard).join("");
-  $("#empty-state").hidden = Boolean(rows.length);
-  $("#show-more").hidden = shown.length === rows.length;
+  $("#empty-state").hidden = rows.length > 0 || sourceMode === "loading";
   $("#csv-export").disabled = !rows.length;
-  const kindLabel = activeKind ? KINDS[activeKind] + " · " : "";
-  const countLabel = "共 " + rows.length + " 筆";
-  $("#results-count").textContent = kindLabel + countLabel +
-    (shown.length < rows.length ? "，顯示 " + shown.length + " 筆" : "");
+  $("#case-pagination").hidden = pages === 1;
+  $("#page-number").textContent = "第 " + visiblePage + " / " + pages + " 頁";
+  $("#previous-page").disabled = visiblePage === 1;
+  $("#next-page").disabled = visiblePage === pages;
+  const termLabel = termSelect.selectedOptions[0]?.textContent || "";
+  const rangeLabel = pages > 1 ? (start + 1) + "–" + (start + shown.length) + " ／ " : "";
+  $("#results-count").textContent = termLabel + " · " + rangeLabel + "共 " + rows.length + " 筆";
+  const advancedCount = [termSelect.value !== defaultTerm(), topicSelect.value, stageSelect.value].filter(Boolean).length;
+  const badge = $("#advanced-count");
+  badge.textContent = advancedCount;
+  badge.hidden = !advancedCount;
   kindButtons.querySelectorAll("[data-kind]").forEach((element) => {
     element.setAttribute("aria-pressed", String(element.dataset.kind === activeKind));
   });
@@ -314,6 +324,11 @@ function renderSourceMode() {
   };
   const status = $("#source-mode");
   if (status) status.textContent = labels[sourceMode];
+  const caseStatus = $("#case-data-status");
+  if (caseStatus) {
+    caseStatus.hidden = sourceMode === "live";
+    caseStatus.textContent = sourceMode === "loading" ? "載入最新資料中…" : "顯示建檔快照";
+  }
   const live = sourceMode === "live";
   $("#sync-provider").hidden = !live;
   $("#sync-label").textContent = live ? "已連線" : "資料連線";
@@ -329,7 +344,7 @@ function renderPage() {
   } else if (page === "cities") {
     renderCities();
   } else if (page === "cases") {
-    const year = filters.get("term") || String(YEAR);
+    const year = filters.get("term") || defaultTerm();
     setOptions(termSelect, [["", "全部任期"], ...model.years.map((year) => [String(year), year + "–" + (year + 4)])],
       year === "all" ? "" : year);
     setOptions(citySelect, [["", "全部縣市"], ...model.cities.map((city) => [city.id, city.name])], filters.get("city") || "");
@@ -340,18 +355,37 @@ function renderPage() {
   renderSourceMode();
 }
 
+function defaultTerm() {
+  return activeKind === "policy" ? "" : String(YEAR);
+}
+
+function caseListUrl() {
+  const query = filters.toString();
+  return window.location.pathname + (query ? "?" + query : "");
+}
+
 function updateCaseFilters() {
   for (const [name, value] of [
-    ["city", citySelect.value], ["term", termSelect.value === String(YEAR) ? "" : termSelect.value || "all"],
+    ["city", citySelect.value], ["term", termSelect.value === defaultTerm() ? "" : termSelect.value || "all"],
     ["kind", activeKind], ["topic", topicSelect.value], ["stage", stageSelect.value], ["q", input.value.trim()]
   ]) {
     if (value) filters.set(name, value);
     else filters.delete(name);
   }
-  const query = filters.toString();
-  window.history.replaceState(null, "", window.location.pathname + (query ? "?" + query : "") + window.location.hash);
-  visibleRows = PAGE_SIZE;
+  filters.delete("page");
+  const address = caseListUrl();
+  if (address !== window.location.pathname + window.location.search) window.history.replaceState(null, "", address);
   renderCases();
+}
+
+function goToPage(number) {
+  if (number === 1) filters.delete("page");
+  else filters.set("page", String(number));
+  window.history.pushState(null, "", caseListUrl());
+  renderCases();
+  const results = $("#results-count");
+  results.focus({ preventScroll: true });
+  results.scrollIntoView({ block: "start" });
 }
 
 function detailBlock(title, body, classy = "") {
@@ -362,7 +396,8 @@ function renderCase(id, focus = true) {
   openCaseId = id;
   const row = model.rows.find((item) => item.record.id === id);
   if (!row) {
-    $("#case-detail").innerHTML = '<h2 class="detail-title" id="detail-title" tabindex="-1">找不到這筆案件</h2><p>請重新讀取平台資料，或回到案件清單。</p>';
+    const title = sourceMode === "loading" ? "載入案件中…" : "找不到這筆案件";
+    $("#case-detail").innerHTML = '<h2 class="detail-title" id="detail-title" tabindex="-1">' + title + "</h2>";
   } else {
     const { record, city, term, timeline, topic, stage } = row;
     const facts = [
@@ -377,7 +412,7 @@ function renderCase(id, focus = true) {
       sourceLink(event.source_url, event.source_title + " · " + (SOURCES[event.source_kind] || "來源")) + "</li>"
     ).join("");
     $("#case-detail").innerHTML = '<div class="detail-badges">' + statusTag(stage) +
-      '<span class="card-meta">' + escapeHtml(city.name) + " · " + KINDS[record.kind] + " · " + TOPICS[topic][0] +
+      '<span class="card-meta">' + escapeHtml(city.name) + " · " + KINDS[record.kind] + " · " + TOPICS[topic] +
       '</span></div><h2 class="detail-title" id="detail-title" tabindex="-1">' + escapeHtml(record.title) +
       '</h2><dl class="detail-facts">' + facts.map(([label, value]) => "<div><dt>" + label +
         "</dt><dd>" + escapeHtml(value) + "</dd></div>").join("") + "</dl>" +
@@ -401,7 +436,9 @@ function redirectLegacyLink() {
   const caseId = hash.slice(6);
   const view = hash.startsWith("#case/") && idPattern(caseId) ? "/cases/" + hash : legacyPages[hash];
   if (!view) return false;
-  window.location.replace(view);
+  const destination = new URL(view, window.location.origin);
+  destination.search = window.location.search;
+  window.location.replace(destination);
   return true;
 }
 
@@ -465,7 +502,6 @@ async function refresh(candidate, save = false) {
       catch { /* This page can still use the connected project. */ }
     }
     renderPage();
-    if (caseDialog?.open && openCaseId) renderCase(openCaseId, false);
     return true;
   } catch (error) {
     sourceMode = save ? previousMode : "offline";
@@ -478,6 +514,14 @@ async function refresh(candidate, save = false) {
   } finally {
     loading = false;
     renderSourceMode();
+    if (caseDialog) {
+      $("#empty-state").hidden = Boolean($("#record-grid").childElementCount);
+      if (caseDialog.open && openCaseId) {
+        const restoreHeadingFocus = document.activeElement === $("#detail-title");
+        renderCase(openCaseId, false);
+        if (restoreHeadingFocus) $("#detail-title").focus({ preventScroll: true });
+      }
+    }
   }
 }
 
@@ -493,7 +537,7 @@ function exportCSV() {
   const csvRows = [["縣市", "當選人", "選舉年", "類型", "議題", "案件", "狀態", "承諾人／主責機關",
     "原訂時程", "最近紀錄日期", "最近來源"]];
   for (const { record, city, term, topic, stage, latest } of filteredRows()) {
-    csvRows.push([city.name, term.executive_name, record.election_year, KINDS[record.kind], TOPICS[topic][0],
+    csvRows.push([city.name, term.executive_name, record.election_year, KINDS[record.kind], TOPICS[topic],
       record.title, STAGES[stage], record.owner_label, record.deadline || "", latest?.event_on || "", latest?.source_url || ""]);
   }
   const csv = "\uFEFF" + csvRows.map((row) => row.map((value) => {
@@ -509,18 +553,30 @@ function exportCSV() {
   setTimeout(() => URL.revokeObjectURL(address), 1200);
 }
 
-function initializeCases() {
-  setOptions(topicSelect, [["", "全部議題"], ...Object.entries(TOPICS).map(([key, [label]]) => [key, label])], filters.get("topic"));
+function readCaseFilters() {
+  activeKind = Object.hasOwn(KINDS, filters.get("kind")) ? filters.get("kind") : "";
+  setOptions(topicSelect, [["", "全部議題"], ...Object.entries(TOPICS)], filters.get("topic"));
   setOptions(stageSelect, [["", "全部狀態"], ...Object.entries(STAGES)], filters.get("stage"));
   input.value = filters.get("q") || "";
+}
 
+function initializeCases() {
+  readCaseFilters();
+  const filterToggle = $("#toggle-filters");
+  const advancedFilters = $("#advanced-filters");
+  filterToggle.addEventListener("click", () => {
+    advancedFilters.hidden = !advancedFilters.hidden;
+    filterToggle.setAttribute("aria-expanded", String(!advancedFilters.hidden));
+  });
   kindButtons.addEventListener("click", (event) => {
     const button = event.target.closest("[data-kind]");
     if (!button) return;
     activeKind = button.dataset.kind;
+    if (!filters.has("term")) termSelect.value = defaultTerm();
     updateCaseFilters();
   });
-  input.addEventListener("input", updateCaseFilters);
+  input.addEventListener("input", (event) => { if (!event.isComposing) updateCaseFilters(); });
+  input.addEventListener("compositionend", updateCaseFilters);
   for (const select of [termSelect, citySelect, topicSelect, stageSelect]) {
     select.addEventListener("change", updateCaseFilters);
   }
@@ -533,16 +589,33 @@ function initializeCases() {
     activeKind = "";
     updateCaseFilters();
   });
-  $("#show-more").addEventListener("click", () => { visibleRows += PAGE_SIZE; renderCases(); });
+  $("#previous-page").addEventListener("click", () => goToPage(visiblePage - 1));
+  $("#next-page").addEventListener("click", () => goToPage(visiblePage + 1));
   $("#csv-export").addEventListener("click", exportCSV);
+  $("#record-grid").addEventListener("click", (event) => {
+    const card = event.target.closest(".record-card");
+    if (!card || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.history.pushState({ openedFromList: true }, "", card.hash);
+    routeCase();
+  });
   caseDialog.addEventListener("close", () => {
+    const card = openCaseId && $('.record-card[href="#case/' + openCaseId + '"]');
     openCaseId = "";
     if (window.location.hash.startsWith("#case/")) {
-      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      if (window.history.state?.openedFromList) window.history.back();
+      else window.history.replaceState(null, "", caseListUrl());
     }
+    (card || $("#results-count")).focus({ preventScroll: true });
+  });
+  window.addEventListener("popstate", () => {
+    const current = new URLSearchParams(window.location.search);
+    if (current.toString() === filters.toString()) return;
+    filters = current;
+    readCaseFilters();
+    renderPage();
   });
   window.addEventListener("hashchange", routeCase);
-  routeCase();
 }
 
 function initialize() {
@@ -575,6 +648,7 @@ function initialize() {
   });
   renderPage();
   if (config) void refresh(config);
+  if (page === "cases") routeCase();
 }
 
 if (!redirectLegacyLink()) initialize();
