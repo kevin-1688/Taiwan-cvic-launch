@@ -169,13 +169,14 @@ function normalize(value) {
   return value.normalize("NFKC").toLowerCase().replaceAll("台", "臺");
 }
 
-function isPastUnmet({ record, stage, timeline }) {
-  return record.kind === "promise" && record.election_year < YEAR && stage !== "done" &&
+function hasPastShortfall({ record, timeline }) {
+  return record.kind === "promise" && record.election_year < YEAR &&
     timeline.some((event) => event.stage === "delayed");
 }
 
 function caseStatusLabel(row) {
-  return isPastUnmet(row) ? "未達成" : STAGES[row.stage];
+  if (!hasPastShortfall(row)) return STAGES[row.stage];
+  return row.stage === "done" ? "逾期達成" : "未達成";
 }
 
 function statusTag(status, id = "", label = "") {
@@ -234,7 +235,7 @@ function filteredRows() {
   return model.rows.filter((row) =>
     (!termSelect.value || String(row.record.election_year) === termSelect.value) &&
     (!citySelect.value || row.city.id === citySelect.value) &&
-    (!activeKind || (activeKind === "unmet" ? isPastUnmet(row) : row.record.kind === activeKind)) &&
+    (!activeKind || (activeKind === "unmet" ? hasPastShortfall(row) : row.record.kind === activeKind)) &&
     (!topicSelect.value || row.topic === topicSelect.value) &&
     (!stageSelect.value || row.stage === stageSelect.value) &&
     words.every((word) => row.search.includes(word))
