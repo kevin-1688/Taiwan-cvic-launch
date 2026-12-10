@@ -430,7 +430,7 @@ body[data-page="cases"] .record-grid { grid-template-columns: repeat(3, minmax(0
   .region-filters { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .15rem; }
   .region-filters button { padding-inline: .1rem; font-size: .84rem; }
   .filter-panel { gap: .62rem; padding: .68rem; }
-  .filter-panel .type-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filter-panel .type-filters { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(5rem, 1.35fr); }
   .filter-panel .type-filters button { padding-inline: .12rem; font-size: .85rem; }
   .quick-filters { grid-template-columns: minmax(0, 1fr) auto; }
   .quick-filters .search-field { grid-column: 1 / -1; }

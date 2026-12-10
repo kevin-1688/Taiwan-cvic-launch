@@ -20,13 +20,18 @@
       <label class="select-field"><span class="sr-only">狀態</span><select id="stage-filter"></select><span data-icon="chevron"></span></label>
     </div>
     <div class="type-filters" id="kind-filters" role="group" aria-label="案件類型">
-      <button type="button" data-kind="" aria-pressed="true">全部案件</button>
-      <button type="button" data-kind="promise" aria-pressed="false">政見承諾</button>
-      <button type="button" data-kind="policy" aria-pressed="false">施政紀錄</button>
+      <button type="button" data-kind="" aria-pressed="true">全部</button>
+      <button type="button" data-kind="promise" aria-pressed="false" aria-label="政見承諾">政見</button>
+      <button type="button" data-kind="policy" aria-pressed="false" aria-label="施政紀錄">施政</button>
+      <button type="button" data-kind="unmet" aria-pressed="false">過往未達成</button>
     </div>
   </div>
   <div class="results-bar">
-    <div><p id="results-count" role="status" tabindex="-1"></p><p class="case-data-status" id="case-data-status" role="status" hidden></p></div>
+    <div>
+      <p id="results-count" role="status" tabindex="-1"></p>
+      <p class="case-data-status" id="unmet-description" hidden>依原訂時程或任期結束時的文件判定。</p>
+      <p class="case-data-status" id="case-data-status" role="status" hidden></p>
+    </div>
     <button class="plain-button" id="reset-filters" type="button">清除篩選</button>
   </div>
   <div class="record-grid" id="record-grid"></div>
