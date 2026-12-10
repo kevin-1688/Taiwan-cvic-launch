@@ -4,7 +4,14 @@
 
 ## 前端
 
-`index.html` 是可直接開啟及靜態部署的網頁。開啟時會從 Supabase 讀取公開資料，離線時可瀏覽建檔快照。
+首頁、縣市總覽、政見與政策、每日查證及查證方法各有獨立網址。子頁內容位於 `pages/`，建置時沿用首頁的導覽與頁尾。平台會從 Supabase 讀取公開資料，離線時可瀏覽建檔快照。
+
+```sh
+node scripts/build.mjs
+python3 -m http.server 8000 --directory dist
+```
+
+Vercel 會執行相同的建置指令，發布 `dist/`。
 
 ## 資料庫
 

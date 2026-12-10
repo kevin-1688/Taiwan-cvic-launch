@@ -1,0 +1,37 @@
+<section class="records-section" id="cases" aria-labelledby="records-heading">
+  <div class="section-head page-heading">
+    <div><h1 id="records-heading">政見與政策</h1><p>比對政見原文、政策時程與查證紀錄</p></div>
+    <button class="button button-outline export-button" id="csv-export" type="button"><span data-icon="download"></span>匯出 CSV</button>
+  </div>
+  <div class="city-profile" id="city-profile" hidden></div>
+  <div class="filter-panel">
+    <div class="type-filters" id="kind-filters" role="group" aria-label="案件類型">
+      <button type="button" data-kind="" aria-pressed="true">全部案件</button>
+      <button type="button" data-kind="promise" aria-pressed="false">政見承諾</button>
+      <button type="button" data-kind="policy" aria-pressed="false">施政紀錄</button>
+    </div>
+    <div class="filters national-filters">
+      <label class="search-field"><span data-icon="search"></span><span class="sr-only">搜尋關鍵字</span>
+        <input id="search" type="search" autocomplete="off" placeholder="搜尋政見、首長或縣市">
+      </label>
+      <label class="select-field"><span class="sr-only">任期</span><select id="term-filter"></select><span data-icon="chevron"></span></label>
+      <label class="select-field"><span class="sr-only">縣市</span><select id="city-filter"></select><span data-icon="chevron"></span></label>
+      <label class="select-field"><span class="sr-only">議題</span><select id="topic-filter"></select><span data-icon="chevron"></span></label>
+      <label class="select-field"><span class="sr-only">狀態</span><select id="stage-filter"></select><span data-icon="chevron"></span></label>
+    </div>
+  </div>
+  <div class="results-bar"><p id="results-count" role="status"></p><button class="plain-button" id="reset-filters" type="button">清除篩選</button></div>
+  <div class="record-grid" id="record-grid"></div>
+  <div class="empty-state" id="empty-state" hidden>
+    <span class="empty-icon" data-icon="search"></span><h3>這組條件下還沒有案件</h3><p>可切換任期、縣市或議題查看其他紀錄。</p>
+  </div>
+  <button class="button button-outline more-button" id="show-more" type="button" hidden>顯示更多案件</button>
+</section>
+
+<dialog id="case-dialog" class="dialog-shell" aria-labelledby="detail-title">
+  <div class="dialog-header">
+    <span class="dialog-label"><span data-icon="file"></span>案件詳情</span>
+    <button type="button" class="icon-button" data-close aria-label="關閉案件詳情"><span data-icon="close"></span></button>
+  </div>
+  <div class="dialog-body" id="case-detail"></div>
+</dialog>

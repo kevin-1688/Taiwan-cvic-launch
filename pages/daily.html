@@ -1,0 +1,21 @@
+<div class="section-head page-heading">
+  <div><h1>每日查證</h1><p>瀏覽各日查閱範圍、新增來源與待查項目。</p></div>
+</div>
+<div class="dashboard verification-dashboard">
+  <section class="side-card daily-card" id="daily" aria-labelledby="daily-title">
+    <div class="side-title"><span data-icon="activity"></span><h2 id="daily-title">查證紀錄</h2></div>
+    <p class="daily-description" id="daily-description">紀錄查證範圍及新增的原始來源。</p>
+    <ul class="recent-list" id="daily-list"></ul>
+  </section>
+  <aside class="dashboard-aside" aria-label="查證近況">
+    <section class="side-card" aria-labelledby="recent-title">
+      <div class="side-title"><span data-icon="file-check"></span><h2 id="recent-title">全台觀測焦點</h2></div>
+      <ul class="recent-list" id="recent-list"></ul>
+    </section>
+    <section class="side-card data-card" aria-labelledby="data-title">
+      <div class="side-title"><span data-icon="archive"></span><h2 id="data-title">資料狀態</h2></div>
+      <p id="source-mode" role="status"></p>
+      <button class="button button-outline" id="sync-aside" type="button"><span data-icon="activity"></span>重新讀取資料</button>
+    </section>
+  </aside>
+</div>
